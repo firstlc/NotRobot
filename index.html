@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I'm Not a Robot</title>
+<meta name="description" content="A fan-made human verification game in the style of neal.fun/not-a-robot. Seven ridiculous CAPTCHA levels and one certificate of humanity.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Ccircle cx='20' cy='6' r='4' fill='%234a8df8'/%3E%3Crect x='18' y='8' width='4' height='6' fill='%234a8df8'/%3E%3Crect x='6' y='12' width='28' height='25' rx='6' fill='%234a8df8'/%3E%3Ccircle cx='15' cy='22' r='3' fill='%23fff'/%3E%3Ccircle cx='25' cy='22' r='3' fill='%23fff'/%3E%3Crect x='15' y='29' width='10' height='4' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Karla:wght@400;500;600;700;800&display=swap">
+<style>
+/* ============================================================
+   Tokens
+   ============================================================ */
+:root{
+  --blue:#4a8df8;
+  --blue-hover:#3a7eee;
+  --blue-deep:#2c6be0;
+  --ink:#111111;
+  --muted:#9b9b9b;
+  --line:#e2e2e2;
+  --card-line:#e3e3e3;
+  --soft:#fafafa;
+  --red:#dc4a40;
+  --green:#23994f;
+  --shadow:0 2px 7px rgba(0,0,0,.08);
+  --font:'Karla','Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;}
+html{margin:0;padding:0;scroll-behavior:smooth;}
+body{
+  margin:0;padding:0;min-height:100vh;
+  background:#fff;color:var(--ink);
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  display:flex;flex-direction:column;
+  overflow-x:hidden;
+}
+button,input{font-family:inherit;}
+button{-webkit-tap-highlight-color:transparent;}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+[hidden]{display:none !important;}
+
+/* ============================================================
+   Page chrome
+   ============================================================ */
+.corner-brand{
+  position:absolute;top:20px;left:26px;z-index:5;
+  line-height:1;user-select:none;pointer-events:none;
+}
+.corner-brand .logo{
+  display:block;font-family:'Arial Narrow','Karla',Arial,sans-serif;
+  font-weight:800;font-size:21px;letter-spacing:-.5px;color:#141414;
+  transform:scaleY(1.12);transform-origin:left top;
+}
+.corner-brand small{
+  display:block;margin-top:5px;font-size:9.5px;font-weight:600;
+  letter-spacing:.15px;color:#a6a6a6;
+}
+.page{
+  flex:1 0 auto;width:100%;max-width:592px;margin:0 auto;
+  padding:38px 16px 20px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.hero{text-align:center;margin:0 0 27px;}
+.title-row{display:flex;align-items:center;justify-content:center;gap:8px;}
+.title-row .bot-icon{width:32px;height:36px;flex:0 0 auto;display:block;}
+.title-row h1{
+  margin:0;font-size:33px;line-height:1.05;font-weight:800;
+  letter-spacing:-.65px;color:#0d0d0d;white-space:nowrap;
+}
+.hero .sub{
+  margin-top:6px;font-size:16px;line-height:1.3;font-weight:400;color:#9c9c9c;
+  letter-spacing:0;
+}
+.stage{width:100%;display:flex;flex-direction:column;align-items:center;}
+.stage.enter{animation:stageIn .28s cubic-bezier(.2,.75,.3,1) both;}
+@keyframes stageIn{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:translateY(0);}}
+.foot{
+  flex:0 0 auto;width:100%;text-align:center;padding:22px 18px 24px;
+  font-size:11.5px;line-height:1.55;color:#b1b1b1;
+}
+.foot a{color:#9a9a9a;text-decoration:underline;text-decoration-color:#d6d6d6;text-underline-offset:2px;}
+.foot a:hover{color:#666;}
+.lang-switch{
+  position:fixed;left:22px;bottom:18px;z-index:40;
+  height:30px;padding:0 11px 0 9px;border:1px solid #e0e0e0;border-radius:16px;
+  background:rgba(255,255,255,.94);color:#3d3d3d;
+  font-family:var(--font);font-size:12px;font-weight:700;letter-spacing:.1px;line-height:1;
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+  box-shadow:0 1px 4px rgba(0,0,0,.07);
+  transition:background .15s,border-color .15s,color .15s,transform .08s;
+  -webkit-tap-highlight-color:transparent;
+}
+.lang-switch svg{width:13px;height:13px;display:block;flex:0 0 auto;}
+.lang-switch:hover{background:#f4f8ff;border-color:#bcd3fb;color:#1d5bc9;}
+.lang-switch:active{transform:translateY(1px);}
+.powered-by{
+  position:fixed;right:22px;bottom:18px;z-index:40;
+  height:30px;padding:0 11px 0 9px;border:1px solid #e0e0e0;border-radius:16px;
+  background:rgba(255,255,255,.94);color:#8a8a8a;
+  font-family:var(--font);font-size:12px;font-weight:600;letter-spacing:.1px;line-height:1;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;user-select:none;pointer-events:none;
+  box-shadow:0 1px 4px rgba(0,0,0,.05);
+}
+.powered-by svg{width:12px;height:12px;display:block;flex:0 0 auto;}
+
+/* ============================================================
+   Level 1 — Checkbox
+   ============================================================ */
+.recaptcha{
+  width:100%;max-width:440px;min-height:108px;
+  background:#fafafa;border:1px solid #d4d4d4;border-radius:3px;
+  box-shadow:0 1px 2px rgba(0,0,0,.09);
+  display:flex;align-items:center;gap:14px;
+  padding:0 20px 0 22px;
+  transition:box-shadow .25s,border-color .25s;
+  user-select:none;
+}
+.recaptcha.checked{border-color:#bfe0cb;box-shadow:0 1px 3px rgba(35,153,79,.16);}
+.rc-box{
+  width:44px;height:44px;flex:0 0 44px;padding:0;
+  background:#fff;border:2.5px solid #c4c4c4;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:border-color .15s,background .2s,box-shadow .15s;
+  position:relative;
+}
+.rc-box:hover{border-color:#9d9d9d;box-shadow:0 0 0 3px rgba(74,141,248,.08);}
+.rc-box:active{background:#f4f4f4;}
+.rc-box.busy{cursor:default;border-color:#d9d9d9;box-shadow:none;}
+.rc-box.passed{border-color:transparent;background:transparent;cursor:default;box-shadow:none;}
+.rc-box svg{display:block;}
+.rc-spinner{width:27px;height:27px;animation:spin .8s linear infinite;}
+.rc-check{width:43px;height:43px;}
+.rc-check path{
+  stroke-dasharray:34;stroke-dashoffset:34;
+  animation:drawCheck .38s cubic-bezier(.2,.8,.3,1) forwards;
+}
+@keyframes drawCheck{to{stroke-dashoffset:0;}}
+@keyframes spin{to{transform:rotate(360deg);}}
+.rc-label{font-size:19px;line-height:1.2;font-weight:400;color:#1d1d1d;letter-spacing:-.1px;flex:1 1 auto;}
+.rc-brand{
+  flex:0 0 auto;margin-left:auto;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding-top:2px;min-width:58px;
+}
+.rc-brand svg{width:48px;height:42px;display:block;}
+.rc-name{font-size:10.5px;line-height:1.25;color:#6c6c6c;margin-top:1px;letter-spacing:.05px;}
+.rc-links{font-size:8.5px;line-height:1.3;color:#8e8e8e;margin-top:1px;}
+
+/* ============================================================
+   Generic card + prompt
+   ============================================================ */
+.card{
+  width:100%;max-width:500px;background:#fff;
+  border:1px solid var(--card-line);border-radius:5px;
+  box-shadow:var(--shadow);padding:7px 7px 6px;
+  position:relative;
+}
+.card.mid{max-width:430px;}
+.card.shake{animation:shake .38s cubic-bezier(.36,.07,.19,.97) both;}
+@keyframes shake{
+  10%,90%{transform:translateX(-1px);}20%,80%{transform:translateX(2px);}
+  30%,50%,70%{transform:translateX(-4px);}40%,60%{transform:translateX(4px);}
+}
+.card.passed{border-color:#c7e3d1;}
+.prompt{
+  background:var(--blue);color:#fff;border-radius:1px;
+  padding:11px 12px 12px;text-align:left;
+}
+.prompt-small{font-size:12.5px;line-height:1.25;font-weight:500;opacity:.97;letter-spacing:.05px;}
+.prompt-big{font-size:20px;line-height:1.22;font-weight:800;letter-spacing:-.25px;margin-top:1px;}
+.prompt-words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.prompt-word{
+  font-size:11px;line-height:1.2;font-weight:800;letter-spacing:.7px;
+  padding:3px 7px 2px;border:1px solid rgba(255,255,255,.6);border-radius:2px;
+  transition:opacity .2s,background .2s;
+}
+.prompt-word.found{text-decoration:line-through;background:rgba(255,255,255,.22);opacity:.72;}
+
+.grid{gap:3px;margin-top:3px;background:#fff;}
+.grid.g3{display:grid;grid-template-columns:repeat(3,1fr);}
+.grid.g4{display:grid;grid-template-columns:repeat(4,1fr);}
+
+.tile{
+  position:relative;display:block;width:100%;aspect-ratio:1/1;
+  padding:0;margin:0;border:0;border-radius:1px;overflow:hidden;
+  background:#eef0f2;cursor:pointer;
+  transition:filter .15s,transform .08s;
+  user-select:none;
+}
+.tile:hover{filter:brightness(.975);}
+.tile:active{transform:scale(.995);}
+.check{
+  position:absolute;top:5px;left:5px;width:22px;height:22px;border-radius:50%;
+  background:var(--blue);z-index:4;display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:scale(.55);transition:opacity .14s,transform .18s cubic-bezier(.2,1.4,.4,1);
+  box-shadow:0 1px 3px rgba(0,0,0,.22);pointer-events:none;
+}
+.check svg{width:13px;height:13px;display:block;}
+.tile.selected .check{opacity:1;transform:scale(1);}
+
+/* Level 2 photo scene */
+.stop-scene{position:relative;margin-top:3px;aspect-ratio:1/1;overflow:hidden;background:#cfe3f0;}
+.scene-svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.stop-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;}
+.stop-grid .tile{aspect-ratio:auto;height:100%;background:transparent;border:1.5px solid #fff;border-radius:0;}
+.stop-grid .tile:hover{background:rgba(255,255,255,.14);filter:none;}
+.stop-grid .tile.selected{background:rgba(255,255,255,.55);}
+.stop-grid .tile .check{top:5px;left:5px;width:24px;height:24px;}
+
+/* Level 3 wiggles */
+.wiggle-pad{margin-top:3px;padding:5px;background:#fcfcfc;border:1px solid #ededed;border-radius:2px;}
+.wiggle-pad canvas{display:block;width:100%;height:auto;aspect-ratio:460/172;border-radius:1px;background:#fff;}
+.answer-row{display:flex;gap:8px;padding:8px 1px 1px;}
+.text-input{
+  flex:1 1 auto;min-width:0;height:42px;padding:0 12px;
+  background:#fff;border:1px solid #cdcdcd;border-radius:3px;
+  font-size:16px;font-weight:500;color:#151515;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.text-input::placeholder{color:#a8a8a8;font-weight:400;}
+.text-input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(74,141,248,.16);}
+.btn{
+  border:0;border-radius:3px;background:var(--blue);color:#fff;
+  font-size:14.5px;font-weight:700;letter-spacing:.1px;
+  height:36px;padding:0 19px;min-width:78px;cursor:pointer;
+  transition:background .15s,transform .08s,opacity .15s;
+  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+}
+.btn:hover{background:var(--blue-hover);}
+.btn:active{transform:translateY(1px);}
+.btn.tall{height:42px;min-width:100px;}
+.btn:disabled{opacity:.55;cursor:default;transform:none;}
+.btn.ghost{background:#fff;color:#2f2f2f;border:1px solid #d6d6d6;font-weight:700;}
+.btn.ghost:hover{background:#f6f6f6;}
+
+/* Level 4 vegetables */
+.v-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .15s,filter .15s;}
+.v-art::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.28),transparent 65%);pointer-events:none;}
+.v-emoji{
+  position:relative;z-index:1;font-size:clamp(62px,17.5vw,100px);line-height:1;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  transform:rotate(var(--tilt,-5deg));
+  filter:drop-shadow(0 9px 8px rgba(0,0,0,.18));
+  display:block;user-select:none;
+}
+.v-emoji.small{font-size:clamp(42px,12vw,66px);position:absolute;margin-left:52px;margin-top:30px;transform:rotate(24deg);}
+.tile.selected .v-art{opacity:.42;filter:saturate(.65);}
+.potato-svg{width:66%;height:auto;display:block;filter:drop-shadow(0 8px 7px rgba(0,0,0,.16));transform:rotate(-3deg);}
+
+/* Level 5 rotation */
+.rot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:3px;background:#fff;}
+.rot-tile{
+  position:relative;width:100%;aspect-ratio:1/1;padding:0;border:0;
+  overflow:hidden;background:#7ea95a;cursor:pointer;border-radius:1px;
+  transition:filter .15s;
+}
+.rot-tile:hover{filter:brightness(1.05);}
+.rot-wrap{position:absolute;inset:0;transition:transform .26s cubic-bezier(.2,.8,.25,1);will-change:transform;}
+.rot-scene{position:absolute;width:300%;height:300%;display:block;pointer-events:none;}
+
+/* Level 6 tic tac toe */
+.ttt-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:3px;background:#fff;}
+.ttt-tile{
+  position:relative;aspect-ratio:1/1;border:0;padding:0;border-radius:1px;
+  background:#f4f4f4;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .14s;overflow:hidden;
+}
+.ttt-tile:hover{background:#eeeeee;}
+.ttt-tile.filled{cursor:default;}
+.ttt-tile.filled:hover{background:#f4f4f4;}
+.ttt-tile.win{background:#eef4ff;}
+.ttt-tile svg.mark{width:64%;height:64%;display:block;}
+.ttt-tile.win .check{opacity:1;transform:scale(1);}
+.ttt-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible;}
+
+/* Level 7 word search */
+.ws-wrap{position:relative;margin-top:3px;}
+.ws-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;touch-action:none;user-select:none;}
+.ws-cell{
+  aspect-ratio:1/1;border:1px solid #ececec;border-radius:1px;background:#fff;
+  padding:0;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:700;color:#3a3a3a;line-height:1;
+  transition:background .1s,color .1s,border-color .1s;
+}
+.ws-cell:hover{background:#f5f9ff;}
+.ws-cell.sel,.ws-cell.preview{background:#dce9ff;color:#1d58c7;border-color:#c4dafd;}
+.ws-cell.found{background:var(--blue);color:#fff;border-color:var(--blue);}
+.ws-cell.bad{background:#ffe3df;color:#b3352c;border-color:#f5c1bb;}
+.ws-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible;}
+.ws-line line{stroke:var(--blue);stroke-width:5;stroke-linecap:round;opacity:.55;}
+
+/* Level 8 hold */
+.hold-wrap{display:flex;align-items:center;justify-content:center;padding:28px 0 20px;margin-top:3px;background:#fbfbfb;border-radius:1px;}
+.hold-btn{
+  position:relative;width:150px;height:150px;border:0;border-radius:50%;padding:0;
+  background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+  transition:transform .1s ease;
+}
+.hold-btn.holding{transform:scale(.97);}
+.hold-btn:disabled{cursor:default;}
+.hold-ring{position:absolute;inset:0;width:100%;height:100%;display:block;transform:rotate(-90deg);}
+.hold-track{fill:#fff;stroke:#e7e7e7;stroke-width:7;}
+.hold-fill{fill:none;stroke:var(--blue);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .08s linear,stroke .2s;}
+.hold-label{position:relative;z-index:1;font-size:15px;font-weight:800;letter-spacing:.2px;color:#3d3d3d;pointer-events:none;display:flex;align-items:center;justify-content:center;}
+.hold-btn.holding .hold-label{color:var(--blue);}
+.hold-btn.done .hold-fill{stroke:var(--green);}
+.hold-btn.done .hold-label{color:var(--green);}
+.card-foot.only-hint{justify-content:center;}
+
+/* Level 9 find the cat */
+.cat-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-top:3px;background:#fff;}
+.cat-tile{
+  position:relative;aspect-ratio:1/1;border:0;border-radius:1px;padding:0;margin:0;
+  background:#f6f7f9;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(20px,5.2vw,28px);line-height:1;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  transition:background .12s,box-shadow .12s,transform .08s;
+  -webkit-tap-highlight-color:transparent;
+}
+.cat-tile:hover{background:#eef3fb;}
+.cat-tile:active{transform:scale(.94);}
+.cat-tile.selected{background:#dce9ff;box-shadow:inset 0 0 0 2px var(--blue);}
+
+/* Level 10 clock */
+.clock-wrap{display:flex;justify-content:center;padding:22px 0 16px;margin-top:3px;background:#fbfbfb;border-radius:1px;}
+.clock-svg{width:192px;height:192px;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.08));}
+.clock-options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px 1px 1px;}
+.clock-opt{
+  height:44px;border:1px solid #d9d9d9;border-radius:3px;background:#fff;
+  font-family:var(--font);font-size:16px;font-weight:700;color:#2f2f2f;cursor:pointer;
+  transition:background .12s,border-color .12s,color .12s,box-shadow .12s;
+  -webkit-tap-highlight-color:transparent;
+}
+.clock-opt:hover{background:#f5f9ff;border-color:#bcd3fb;}
+.clock-opt.selected{background:#e8f1ff;border-color:var(--blue);color:#1d5bc9;box-shadow:inset 0 0 0 1px var(--blue);}
+
+/* Level 11 slide */
+.slide-wrap{padding:30px 12px 26px;margin-top:3px;background:#fbfbfb;border-radius:1px;}
+.slide-track{position:relative;height:56px;border-radius:6px;background:#eef0f3;border:1px solid #dfe3e8;overflow:hidden;user-select:none;}
+.slide-fill{position:absolute;left:0;top:0;bottom:0;width:56px;background:#d9e8ff;border-radius:5px 0 0 5px;}
+.slide-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:18px;font-size:13.5px;font-weight:700;color:#8b919a;letter-spacing:.2px;pointer-events:none;white-space:nowrap;}
+.slide-knob{
+  position:absolute;left:0;top:0;width:56px;height:54px;border:0;border-radius:5px;padding:0;z-index:2;
+  background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;cursor:grab;
+  touch-action:none;box-shadow:0 2px 6px rgba(47,111,228,.28);
+  transition:left .22s cubic-bezier(.2,.8,.3,1),background .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.slide-knob svg{width:22px;height:22px;display:block;pointer-events:none;}
+.slide-knob:hover{background:var(--blue-hover);}
+.slide-knob.dragging{cursor:grabbing;transition:background .15s;}
+.slide-knob.done{background:var(--green);box-shadow:0 2px 6px rgba(34,153,79,.25);cursor:default;}
+
+/* Level 12 arrow code */
+.arrow-seq{display:flex;gap:7px;margin-top:9px;}
+.arrow-chip{width:30px;height:30px;border-radius:3px;border:1px solid rgba(255,255,255,.62);background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;line-height:1;}
+.arrow-slots{display:flex;justify-content:center;gap:8px;padding:16px 8px 8px;margin-top:3px;background:#fbfbfb;}
+.arrow-slot{width:38px;height:38px;border-radius:5px;border:1.5px dashed #cfd4db;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:var(--blue);transition:border-color .15s,background .15s,color .15s;}
+.arrow-slot.filled{border-style:solid;border-color:#b9d2fb;background:#eaf2ff;}
+.arrow-slot.bad{border-color:#f0b1a9;background:#ffe8e4;color:#c23c32;}
+.arrow-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px 44px 12px;background:#fbfbfb;}
+.arrow-btn{
+  height:52px;border:1px solid #dcdcdc;border-radius:4px;background:#fff;
+  font-family:var(--font);font-size:23px;font-weight:800;color:#333;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .12s,border-color .12s,color .12s,transform .08s;
+  -webkit-tap-highlight-color:transparent;
+}
+.arrow-btn:hover{background:#f2f7ff;border-color:#bcd3fb;color:#1d5bc9;}
+.arrow-btn:active{transform:scale(.97);}
+.arrow-btn:disabled{opacity:.55;cursor:default;transform:none;}
+
+/* Level 13 color trick */
+.color-stage{margin-top:3px;padding:26px 10px 22px;min-height:134px;background:#fbfbfb;border-radius:1px;display:flex;align-items:center;justify-content:center;}
+.color-word{font-size:58px;font-weight:900;letter-spacing:3px;line-height:1;color:#2f6fe4;text-align:center;user-select:none;}
+.color-options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px 1px 1px;}
+.color-opt{
+  height:46px;border:1px solid #d9d9d9;border-radius:4px;background:#fff;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--font);font-size:15px;font-weight:700;color:#2f2f2f;cursor:pointer;
+  transition:background .12s,border-color .12s,box-shadow .12s;
+  -webkit-tap-highlight-color:transparent;
+}
+.color-opt:hover{background:#f7faff;border-color:#bcd3fb;}
+.color-opt.selected{background:#eef5ff;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);}
+.color-dot{width:18px;height:18px;border-radius:50%;display:block;flex:0 0 auto;border:1px solid rgba(0,0,0,.12);}
+
+/* Level 14 scrambled word */
+.scramble-tiles{display:flex;justify-content:center;gap:8px;padding:26px 8px 18px;margin-top:3px;background:#fbfbfb;border-radius:1px;}
+.scramble-tile{
+  width:52px;height:56px;border-radius:5px;background:#fff;border:1px solid #dcdcdc;
+  box-shadow:0 2px 0 #e6e6e6;display:flex;align-items:center;justify-content:center;
+  font-size:26px;font-weight:800;color:#2a2a2a;line-height:1;user-select:none;
+}
+
+/* Shared footer + feedback */
+.feedback{
+  max-height:0;overflow:hidden;opacity:0;padding:0 6px;
+  font-size:13px;font-weight:700;line-height:1.35;text-align:center;color:var(--red);
+  transition:max-height .18s ease,padding .18s ease,opacity .18s ease;
+}
+.feedback.show{max-height:44px;opacity:1;padding:8px 6px 0;}
+.feedback.ok{color:var(--green);}
+.feedback.info{color:#6b6b6b;}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 2px 4px;min-height:46px;}
+.card-foot.only-reset{justify-content:flex-start;}
+.reset-btn{
+  width:36px;height:36px;border:0;border-radius:50%;background:transparent;
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;color:#1c1c1c;padding:0;flex:0 0 auto;
+  transition:background .15s;
+}
+.reset-btn:hover{background:#f2f2f2;}
+.reset-btn svg{width:21px;height:21px;display:block;transition:transform .3s ease;}
+.reset-btn:hover svg{transform:rotate(-70deg);}
+.card-foot .hint{font-size:11.5px;color:#ababab;margin-left:2px;}
+
+/* ============================================================
+   Level 15 — Certificate
+   ============================================================ */
+.cert-shell{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;}
+.cert{
+  width:100%;background:#fff;border:1px solid #dedede;border-radius:3px;
+  box-shadow:0 3px 12px rgba(0,0,0,.08);padding:10px;position:relative;
+}
+.cert-inner{
+  border:1.5px solid #cfdffb;padding:27px 24px 22px;text-align:center;position:relative;
+  background:
+    radial-gradient(circle at 50% 0,rgba(74,141,248,.06),transparent 42%),
+    #fff;
+}
+.cert-inner::before{
+  content:"";position:absolute;inset:5px;border:1px solid #edf2fd;pointer-events:none;
+}
+.cert-bot{width:30px;height:34px;margin:0 auto 7px;display:block;}
+.cert-kicker{font-size:10.5px;font-weight:800;letter-spacing:2.2px;color:#7093d8;text-transform:uppercase;}
+.cert h2{
+  margin:5px 0 6px;font-family:Georgia,'Times New Roman','Songti SC','Noto Serif SC','SimSun',serif;font-weight:700;
+  font-size:40px;line-height:1.08;letter-spacing:-.6px;color:#121212;
+}
+.cert-sub{margin:0;font-size:13px;color:#8f8f8f;font-weight:500;letter-spacing:.1px;}
+.cert-name{
+  display:block;width:100%;max-width:360px;margin:9px auto 7px;
+  border:0;border-bottom:1px dashed #c8d8f4;background:transparent;
+  text-align:center;font-size:25px;font-weight:800;color:#111;letter-spacing:-.3px;
+  padding:3px 8px 6px;outline:none;border-radius:0;
+}
+.cert-name:focus{border-bottom-color:var(--blue);background:rgba(74,141,248,.04);}
+.cert-line{margin:0;font-size:15.5px;font-weight:500;color:#4a4a4a;}
+.cert-rule{width:74px;height:1px;background:#d9e3f6;margin:16px auto 12px;position:relative;}
+.cert-rule::after{
+  content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;background:#9db9ee;
+  transform:translate(-50%,-50%) rotate(45deg);
+}
+.cert-seal{
+  width:88px;height:88px;margin:2px auto 12px;border:2px solid var(--blue);border-radius:50%;
+  box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5.5px #b8d0fc;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--blue);transform:rotate(-7deg);position:relative;background:rgba(74,141,248,.03);
+}
+.cert-seal span{font-size:9.5px;font-weight:800;letter-spacing:1.6px;line-height:1.2;}
+.cert-seal svg{width:23px;height:23px;margin:3px 0 2px;display:block;}
+.cert-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #e9eef9;border-bottom:1px solid #e9eef9;padding:11px 0;margin:0 0 13px;}
+.cert-stat{padding:0 6px;border-right:1px solid #e9eef9;}
+.cert-stat:last-child{border-right:0;}
+.cert-stat b{display:block;font-size:19px;font-weight:800;color:#1a1a1a;line-height:1.15;letter-spacing:-.2px;}
+.cert-stat span{display:block;margin-top:2px;font-size:9px;font-weight:800;letter-spacing:1.15px;color:#9ba7bd;}
+.cert-sign{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;text-align:left;}
+.cert-sign .sig{flex:1 1 0;min-width:0;}
+.cert-sign .sig.right{text-align:right;}
+.cert-sign .scribble{
+  font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:17px;
+  color:#252525;line-height:1.2;padding-bottom:3px;border-bottom:1px solid #d8d8d8;
+  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cert-sign small{display:block;margin-top:4px;font-size:9px;font-weight:800;letter-spacing:1.05px;color:#a3a3a3;text-transform:uppercase;}
+.cert-note{margin:14px 0 0;font-size:10.5px;color:#b4b4b4;letter-spacing:.05px;}
+.cert-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:17px;}
+.cert-actions .btn{height:40px;padding:0 18px;}
+.confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:99;}
+.confetti i{position:absolute;top:-12vh;display:block;border-radius:1px;animation:confettiFall var(--dur) cubic-bezier(.2,.55,.45,1) var(--delay) forwards;}
+@keyframes confettiFall{
+  0%{transform:translate3d(0,-12vh,0) rotate(0deg);opacity:1;}
+  100%{transform:translate3d(var(--dx),112vh,0) rotate(var(--rot));opacity:.92;}
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:760px){
+  .corner-brand{display:none;}
+  .page{padding:26px 14px 16px;}
+  .hero{margin-bottom:21px;}
+  .title-row{gap:7px;}
+  .title-row .bot-icon{width:27px;height:31px;}
+  .title-row h1{font-size:28px;letter-spacing:-.55px;}
+  .hero .sub{font-size:14.5px;margin-top:5px;}
+  .foot{padding:18px 16px 60px;}
+  .lang-switch{left:14px;bottom:14px;}
+  .powered-by{right:14px;bottom:14px;padding:0 10px 0 8px;font-size:11.5px;}
+  .prompt{padding:10px 11px 11px;}
+  .prompt-small{font-size:11.5px;}
+  .prompt-big{font-size:18px;}
+  .prompt-word{font-size:10px;padding:2px 6px 1px;}
+  .ws-cell{font-size:13.5px;border-width:1px;}
+  .ws-grid{gap:1.5px;}
+  .card-foot{min-height:44px;}
+  .hold-wrap{padding:22px 0 14px;}
+  .hold-btn{width:138px;height:138px;}
+  .clock-wrap{padding:16px 0 12px;}
+  .clock-svg{width:168px;height:168px;}
+  .clock-opt{height:42px;font-size:15px;}
+  .arrow-slot{width:34px;height:34px;font-size:18px;}
+  .arrow-pad{padding:4px 26px 10px;}
+  .arrow-btn{height:48px;}
+  .color-word{font-size:48px;}
+  .color-opt{height:44px;font-size:14px;}
+  .scramble-tiles{gap:6px;padding:20px 6px 14px;}
+  .scramble-tile{width:46px;height:50px;font-size:23px;}
+  .cert-inner{padding:23px 15px 18px;}
+  .cert h2{font-size:33px;}
+  .cert-name{font-size:22px;}
+  .cert-seal{width:78px;height:78px;}
+  .cert-seal span{font-size:8.5px;letter-spacing:1.3px;}
+  .cert-sign .scribble{font-size:15px;}
+  .cert-sign small{letter-spacing:.7px;font-size:8px;}
+}
+@media (max-width:400px){
+  .recaptcha{padding:0 14px;gap:11px;min-height:96px;}
+  .rc-box{width:39px;height:39px;flex-basis:39px;}
+  .rc-label{font-size:16.5px;}
+  .rc-brand{min-width:50px;}
+  .rc-brand svg{width:42px;height:37px;}
+  .rc-name{font-size:9.5px;}
+  .rc-links{font-size:7.8px;}
+  .title-row h1{font-size:25.5px;}
+  .title-row .bot-icon{width:25px;height:28px;}
+  .prompt-big{font-size:17px;}
+  .btn{padding:0 15px;min-width:70px;}
+  .cert-stats{padding:9px 0;}
+  .cert-stat b{font-size:17px;}
+  .cert-sign{gap:10px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  .stage.enter{animation:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     Shared vector art (defined once, referenced from levels)
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="skyGradG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7d8ed"/><stop offset=".68" stop-color="#e2eff7"/><stop offset="1" stop-color="#edf2ea"/>
+    </linearGradient>
+    <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8db964"/><stop offset="1" stop-color="#618f48"/>
+    </linearGradient>
+    <linearGradient id="stopRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ef3a36"/><stop offset="1" stop-color="#c91d1d"/>
+    </linearGradient>
+
+    <!-- ===== Level 2 scene: suburban street with a stop sign ===== -->
+    <g id="stopScene">
+      <rect width="400" height="400" fill="url(#skyGradG)"/>
+      <g fill="#ffffff" opacity=".72">
+        <ellipse cx="68" cy="47" rx="43" ry="11"/><ellipse cx="95" cy="41" rx="25" ry="10"/>
+        <ellipse cx="338" cy="58" rx="46" ry="11"/><ellipse cx="311" cy="52" rx="24" ry="9"/>
+        <ellipse cx="196" cy="30" rx="34" ry="7" opacity=".6"/>
+      </g>
+      <!-- distant treeline -->
+      <g fill="#7fa36c" opacity=".9">
+        <circle cx="282" cy="222" r="35"/><circle cx="320" cy="210" r="42"/><circle cx="358" cy="224" r="37"/><circle cx="394" cy="212" r="31"/>
+      </g>
+      <g fill="#6b9159">
+        <circle cx="300" cy="236" r="28"/><circle cx="342" cy="230" r="33"/><circle cx="384" cy="240" r="27"/>
+      </g>
+      <!-- lawn -->
+      <rect y="226" width="400" height="174" fill="url(#grassGrad)"/>
+      <path d="M0 270 Q90 258 180 268 T400 262 V290 Q300 298 200 288 T0 296Z" fill="#99c170" opacity=".35"/>
+      <!-- house body -->
+      <polygon points="18,226 250,226 250,316 18,316" fill="#f1f1ec"/>
+      <polygon points="250,226 250,316 232,306 232,236" fill="#d7d7cf"/>
+      <!-- roof -->
+      <polygon points="4,228 74,167 170,167 198,228" fill="#8b8276"/>
+      <polygon points="170,167 198,228 250,228 250,207 186,164" fill="#7a7165"/>
+      <polygon points="74,167 170,167 186,164 92,164" fill="#a49b8e"/>
+      <polygon points="188,228 231,196 270,196 270,228" fill="#867d71"/>
+      <rect x="128" y="146" width="18" height="28" fill="#7c7368"/>
+      <rect x="126" y="144" width="22" height="5" fill="#958c80"/>
+      <!-- windows -->
+      <g fill="#5f7788">
+        <rect x="58" y="246" width="28" height="34" rx="1"/><rect x="112" y="246" width="28" height="34" rx="1"/><rect x="166" y="246" width="28" height="34" rx="1"/>
+      </g>
+      <g fill="none" stroke="#ffffff" stroke-width="2.5">
+        <rect x="55" y="243" width="34" height="40"/><rect x="109" y="243" width="34" height="40"/><rect x="163" y="243" width="34" height="40"/>
+        <path d="M72 243v40M58 263h28M126 243v40M112 263h28M180 243v40M166 263h28"/>
+      </g>
+      <!-- porch awning + garage -->
+      <polygon points="22,292 232,292 228,301 26,301" fill="#b9b6ad"/>
+      <rect x="22" y="300" width="154" height="42" fill="#e6e6e0"/>
+      <rect x="62" y="311" width="78" height="31" fill="#cacac3"/>
+      <g stroke="#b7b7b0" stroke-width="1.5"><path d="M62 318h78M62 325h78M62 332h78"/></g>
+      <!-- side path -->
+      <polygon points="238,316 264,316 286,352 248,352" fill="#d4d0c5"/>
+      <!-- road -->
+      <polygon points="0,360 400,346 400,400 0,400" fill="#777a80"/>
+      <polygon points="0,360 400,346 400,355 0,369" fill="#898c92"/>
+      <path d="M22 388 L104 383" stroke="#e8c65a" stroke-width="4.5" stroke-dasharray="17 12" stroke-linecap="round"/>
+      <!-- guardrail -->
+      <g>
+        <rect x="0" y="341" width="400" height="8" fill="#c9cdd2"/>
+        <rect x="0" y="341" width="400" height="2.5" fill="#eef0f2"/>
+        <rect x="0" y="347" width="400" height="2" fill="#a8acb1"/>
+        <g fill="#a4a8ad">
+          <rect x="36" y="341" width="5" height="27"/><rect x="112" y="341" width="5" height="27"/><rect x="188" y="341" width="5" height="27"/><rect x="264" y="341" width="5" height="27"/><rect x="340" y="341" width="5" height="27"/>
+        </g>
+      </g>
+      <!-- tree on the right -->
+      <rect x="365" y="262" width="8" height="56" fill="#6d5c49"/>
+      <circle cx="368" cy="244" r="35" fill="#4c8244"/>
+      <circle cx="352" cy="236" r="22" fill="#5c9550"/>
+      <circle cx="386" cy="254" r="21" fill="#42763c"/>
+      <!-- sign shadow + pole -->
+      <ellipse cx="310" cy="352" rx="39" ry="5" fill="#000000" opacity=".2"/>
+      <rect x="295" y="190" width="9" height="170" fill="#6d7278"/>
+      <rect x="295" y="190" width="3" height="170" fill="#8b9095"/>
+      <rect x="286" y="338" width="27" height="9" rx="3" fill="#5c6065"/>
+      <!-- stop sign: sits entirely in rows 2 & cols 3-4 of the 4x4 grid -->
+      <polygon points="346.2,169.1 319.1,196.2 280.9,196.2 253.8,169.1 253.8,130.9 280.9,103.8 319.1,103.8 346.2,130.9" fill="url(#stopRed)" stroke="#ffffff" stroke-width="4.5" stroke-linejoin="round"/>
+      <polygon points="341.3,166.8 316.7,191.4 283.3,191.4 258.7,166.8 258.7,133.2 283.3,108.6 316.7,108.6 341.3,133.2" fill="none" stroke="#f7f7f7" stroke-width="1.5" opacity=".9"/>
+      <text x="300" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="27" fill="#ffffff" letter-spacing=".2">STOP</text>
+      <rect x="292" y="199" width="16" height="7" rx="2" fill="#898e93"/>
+      <!-- foreground grass tufts -->
+      <g stroke="#547f40" stroke-width="2" stroke-linecap="round" opacity=".6">
+        <path d="M14 356l3-7M20 356l-1-8M26 356l3-6M272 360l3-7M278 360l-1-8"/>
+      </g>
+    </g>
+
+    <!-- ===== Level 5 scene: top-down four-way intersection ===== -->
+    <g id="roadScene">
+      <rect width="300" height="300" fill="#7da758"/>
+      <g fill="#8cb667" opacity=".85">
+        <circle cx="38" cy="38" r="31"/><circle cx="262" cy="42" r="33"/><circle cx="42" cy="262" r="35"/><circle cx="258" cy="260" r="33"/>
+      </g>
+      <!-- sidewalks -->
+      <rect x="0" y="96" width="300" height="8" fill="#dfdbd2"/>
+      <rect x="0" y="196" width="300" height="8" fill="#dfdbd2"/>
+      <rect x="96" y="0" width="8" height="300" fill="#dfdbd2"/>
+      <rect x="196" y="0" width="8" height="300" fill="#dfdbd2"/>
+      <!-- roads -->
+      <rect x="0" y="104" width="300" height="92" fill="#72767c"/>
+      <rect x="104" y="0" width="92" height="300" fill="#72767c"/>
+      <rect x="104" y="104" width="92" height="92" fill="#6b6f75"/>
+      <!-- lane edges -->
+      <g stroke="#e8e8e3" stroke-width="1.6" opacity=".8" fill="none">
+        <path d="M0 108 H96 M0 192 H96 M204 108 H300 M204 192 H300"/>
+        <path d="M108 0 V96 M192 0 V96 M108 204 V300 M192 204 V300"/>
+      </g>
+      <!-- double yellow center lines -->
+      <g stroke="#e7c44f" stroke-width="2.3" fill="none">
+        <path d="M0 148 H90 M210 148 H300 M0 152 H90 M210 152 H300"/>
+        <path d="M148 0 V90 M152 0 V90 M148 210 V300 M152 210 V300"/>
+      </g>
+      <!-- dashed lane lines -->
+      <g stroke="#f2f2ee" stroke-width="1.8" stroke-dasharray="9 8" opacity=".85" fill="none">
+        <path d="M0 126 H92 M212 126 H300 M0 174 H92 M212 174 H300"/>
+        <path d="M126 0 V92 M126 212 V300 M174 0 V92 M174 212 V300"/>
+      </g>
+      <!-- crosswalks -->
+      <g fill="#f1f1ec" opacity=".92">
+        <rect x="112" y="84" width="14" height="8" rx="1"/><rect x="132" y="84" width="14" height="8" rx="1"/><rect x="152" y="84" width="14" height="8" rx="1"/><rect x="172" y="84" width="14" height="8" rx="1"/>
+        <rect x="112" y="208" width="14" height="8" rx="1"/><rect x="132" y="208" width="14" height="8" rx="1"/><rect x="152" y="208" width="14" height="8" rx="1"/><rect x="172" y="208" width="14" height="8" rx="1"/>
+        <rect x="84" y="112" width="8" height="14" rx="1"/><rect x="84" y="132" width="8" height="14" rx="1"/><rect x="84" y="152" width="8" height="14" rx="1"/><rect x="84" y="172" width="8" height="14" rx="1"/>
+        <rect x="208" y="112" width="8" height="14" rx="1"/><rect x="208" y="132" width="8" height="14" rx="1"/><rect x="208" y="152" width="8" height="14" rx="1"/><rect x="208" y="172" width="8" height="14" rx="1"/>
+      </g>
+      <!-- junction diagonals + manhole -->
+      <g stroke="#e7c44f" stroke-width="1.3" stroke-dasharray="6 5" opacity=".65" fill="none">
+        <path d="M112 112 L188 188 M188 112 L112 188"/>
+      </g>
+      <circle cx="170" cy="128" r="7" fill="#575b60" stroke="#898d92" stroke-width="1.5"/>
+      <path d="M166 128h8M170 124v8" stroke="#73777c" stroke-width="1"/>
+      <!-- corner trees -->
+      <g>
+        <circle cx="34" cy="36" r="24" fill="#385f36" opacity=".35"/><circle cx="30" cy="30" r="22" fill="#4f8345"/><circle cx="22" cy="24" r="12" fill="#5f9550"/><circle cx="38" cy="38" r="10" fill="#467a3f"/>
+        <circle cx="268" cy="32" r="25" fill="#385f36" opacity=".35"/><circle cx="264" cy="27" r="22" fill="#528649"/><circle cx="256" cy="20" r="11" fill="#639a57"/><circle cx="272" cy="36" r="10" fill="#487d42"/>
+        <circle cx="34" cy="268" r="25" fill="#385f36" opacity=".35"/><circle cx="30" cy="264" r="23" fill="#4b7f43"/><circle cx="22" cy="256" r="11" fill="#5b9350"/><circle cx="39" cy="272" r="11" fill="#43763d"/>
+        <circle cx="268" cy="270" r="24" fill="#385f36" opacity=".35"/><circle cx="264" cy="266" r="22" fill="#54884b"/><circle cx="256" cy="258" r="11" fill="#659c59"/><circle cx="272" cy="274" r="10" fill="#4a7e43"/>
+      </g>
+      <!-- cars -->
+      <g transform="translate(28 119)">
+        <rect x="0" y="0" width="46" height="24" rx="7" fill="#e8b62f"/>
+        <rect x="10" y="3" width="15" height="18" rx="4" fill="#3d4a5a"/><rect x="28" y="3" width="11" height="18" rx="4" fill="#3d4a5a"/>
+        <rect x="1" y="4" width="6" height="16" rx="2" fill="#f3d66f"/><rect x="40" y="4" width="5" height="16" rx="2" fill="#c6921c"/>
+      </g>
+      <g transform="translate(224 158)">
+        <rect x="0" y="0" width="48" height="24" rx="7" fill="#d8483f"/>
+        <rect x="8" y="3" width="12" height="18" rx="4" fill="#3d4a5a"/><rect x="26" y="3" width="14" height="18" rx="4" fill="#3d4a5a"/>
+        <rect x="2" y="4" width="6" height="16" rx="2" fill="#f08b83"/><rect x="42" y="4" width="5" height="16" rx="2" fill="#a82f29"/>
+      </g>
+      <g transform="translate(160 18)">
+        <rect x="0" y="0" width="24" height="48" rx="7" fill="#3d73c9"/>
+        <rect x="3" y="11" width="18" height="13" rx="4" fill="#33465a"/><rect x="3" y="29" width="18" height="10" rx="4" fill="#33465a"/>
+        <rect x="4" y="1" width="16" height="6" rx="2" fill="#7ea6e8"/><rect x="4" y="41" width="16" height="5" rx="2" fill="#29569c"/>
+      </g>
+      <g transform="translate(120 236)">
+        <rect x="0" y="0" width="24" height="46" rx="7" fill="#f0f0ec"/>
+        <rect x="3" y="9" width="18" height="12" rx="4" fill="#3c4a5b"/><rect x="3" y="27" width="18" height="11" rx="4" fill="#3c4a5b"/>
+        <rect x="4" y="1" width="16" height="5" rx="2" fill="#ffffff"/><rect x="4" y="40" width="16" height="5" rx="2" fill="#c9c9c4"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<div class="corner-brand" aria-hidden="true">
+  <span class="logo">firstlc.github.io</span>
+  <small>NotRobot</small>
+</div>
+
+<div class="page">
+  <header class="hero">
+    <div class="title-row">
+      <svg class="bot-icon" viewBox="0 0 40 44" aria-hidden="true">
+        <circle cx="20" cy="5" r="3.6" fill="#4a8df8"/>
+        <rect x="18.6" y="7" width="2.8" height="5.4" rx="1.4" fill="#4a8df8"/>
+        <rect x="7" y="11.5" width="26" height="23" rx="5.6" fill="#4a8df8"/>
+        <rect x="2.5" y="18.5" width="4.5" height="7.5" rx="2.25" fill="#4a8df8"/>
+        <rect x="33" y="18.5" width="4.5" height="7.5" rx="2.25" fill="#4a8df8"/>
+        <circle cx="15" cy="21" r="2.7" fill="#ffffff"/>
+        <circle cx="25" cy="21" r="2.7" fill="#ffffff"/>
+        <rect x="15.5" y="27.5" width="9" height="4.4" rx="1.4" fill="#ffffff"/>
+      </svg>
+      <h1 id="heroTitle">I'm Not a Robot</h1>
+    </div>
+    <div class="sub" id="subtitle">Level 1: Checkbox</div>
+  </header>
+  <main class="stage" id="stage" aria-live="polite"></main>
+</div>
+
+<footer class="foot" id="foot"></footer>
+<button class="lang-switch" id="langBtn" type="button" aria-label="切换到中文">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 12h16.8M12 3.4c2.5 2.4 3.8 5.3 3.8 8.6s-1.3 6.2-3.8 8.6c-2.5-2.4-3.8-5.3-3.8-8.6S9.5 5.8 12 3.4z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  <span id="langLabel">中文</span>
+</button>
+<div class="powered-by" id="poweredBy" aria-label="Powered by Doubao">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l1.9 5.6a3 3 0 0 0 1.9 1.9l5.6 1.9-5.6 1.9a3 3 0 0 0-1.9 1.9L12 21.4l-1.9-5.6a3 3 0 0 0-1.9-1.9L2.6 12l5.6-1.9a3 3 0 0 0 1.9-1.9L12 2.6z" fill="#4a8df8"/></svg>
+  <span id="poweredLabel">Powered by Doubao</span>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     Tiny helpers & runtime state
+     ============================================================ */
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const pad2 = n => String(n).padStart(2, '0');
+  const rand = (min, max) => Math.random() * (max - min) + min;
+  const stage = $('#stage');
+  const subtitle = $('#subtitle');
+
+  /* ============================================================
+     Language (English / 简体中文)
+     ============================================================ */
+  const STR = {
+    en: {
+      docTitle: "I'm Not a Robot",
+      heroTitle: "I'm Not a Robot",
+      footer: 'Fan-made tribute to <a href="https://neal.fun/not-a-robot/" target="_blank" rel="noopener">neal.fun/not-a-robot</a>. Not affiliated with Neal Agarwal.',
+      langButton: '中文',
+      langAria: '切换到中文',
+      poweredBy: 'Powered by Doubao',
+      verified: 'Verified.',
+      verifiedBtn: 'Verified ✓',
+      tryAgain: 'Please try again.',
+      reset: 'Reset',
+      resetSelection: 'Reset selection',
+      resetPuzzle: 'Reset puzzle',
+      verify: 'Verify',
+
+      rcAria: "I'm not a robot",
+      rcLabel: "I'm not a robot",
+      rcPrivacy: 'Privacy - Terms',
+
+      l2Small: 'Select all the squares with a',
+      l2Big: 'Stop Sign',
+      l2Aria: 'Stop sign image grid',
+      squareN: 'Square {n}',
+      l2Empty: 'Select the squares with the stop sign.',
+      l2Wrong: 'Not quite — look at every corner of the sign.',
+
+      l3Small: 'Enter the characters you see',
+      l3Big: 'Wiggles',
+      l3CanvasAria: 'Wiggling CAPTCHA text',
+      l3Placeholder: 'Type the letters...',
+      l3InputAria: 'Type the letters you see',
+      submit: 'Submit',
+      l3Hint: 'Case-sensitive',
+      l3NewCode: 'New code',
+      l3Empty: 'Type the characters first.',
+      l3Wrong: 'Incorrect — remember, it is case-sensitive.',
+
+      l4Small: 'Select all the squares with a',
+      l4Big: 'Vegetable',
+      l4Aria: 'Vegetable image grid',
+      itemTomato: 'Tomatoes',
+      itemCarrot: 'Carrots',
+      itemOnion: 'Red onions',
+      itemBanana: 'Bananas',
+      itemGrape: 'Green grapes',
+      itemCorn: 'Corn',
+      itemAvocado: 'Avocado',
+      itemPotato: 'Mr. Potato Head',
+      itemEggplant: 'Eggplant',
+      l4Wrong: 'Not quite — check every square again.',
+      l4Empty: 'Select the vegetables first.',
+      l4Tomato: 'Careful: tomatoes are fruit (and the answer key agrees).',
+      l4Potato: 'Mr. Potato Head is a toy, not a vegetable.',
+      l4Fruit: 'Botanically, those are fruit. Try again.',
+      l4Missing: 'You are missing a vegetable.',
+
+      l5Small: 'Reassemble the',
+      l5Big: 'Intersection',
+      l5Aria: 'Rotating intersection puzzle',
+      tileRotate: 'Rotate tile {n}',
+      l5Tiles: '{n} tiles to go',
+      l5Tile: '{n} tile to go',
+      l5Aligned: 'All lined up — press Verify.',
+      l5OneLeft: 'One tile is still rotated. Click it to turn it.',
+      l5ManyLeft: '{n} tiles are still rotated. Keep clicking until none are left.',
+
+      l6Small: 'Win at',
+      l6Big: 'Tic Tac Toe',
+      l6Aria: 'Tic tac toe board',
+      l6Reset: 'Reset board and go first',
+      l6ResetTitle: 'Reset board',
+      l6Win: 'You won! Press Verify.',
+      l6Lose: 'You lost. Try refreshing.',
+      l6Draw: "It's a draw. The machine is unbeatable — try refreshing.",
+      l6FairStart: 'You go first. Take the center — then the opposite corner.',
+      l6DrawNotWin: 'A draw is not a win.',
+      l6MachineWon: 'The machine won. Reset the board and go first.',
+      l6WinFirst: 'Win the game first.',
+
+      l7Small: 'Find the words',
+      l7Big: 'Stop Sign and Bike',
+      l7Aria: 'Word search grid, 10 by 10 letters',
+      cellAria: 'Row {r}, column {c}: {ch}',
+      l7Reset: 'Clear selection',
+      l7Straight: 'Words run in straight lines: across, down, or diagonally.',
+      l7AllFound: 'All three words found! Press Verify.',
+      l7Found: '{hit} found. {n} to go.',
+      l7Already: 'Already found {hit}.',
+      l7NotWord: 'Not a word on the list. Try again.',
+      l7FindFirst: 'Find all three words first: STOP, SIGN, and BIKE.',
+
+      l8Small: 'Press and hold until the circle is full',
+      l8Big: 'Hold the Button',
+      l8Aria: 'Hold to verify',
+      l8Hold: 'Hold',
+      l8Early: 'Let go too early — hold until the circle is full.',
+      l8Hint: 'Keep holding for a moment',
+
+      l9Small: 'Find the',
+      l9Big: 'Cat',
+      l9Aria: 'Find the cat hiding among the dogs',
+      l9Cell: 'Row {r}, column {c}',
+      l9Empty: 'Find the cat first.',
+      l9Wrong: "That's a dog. Keep looking.",
+      l9Found: 'Found it! Press Verify.',
+
+      l10Small: 'What time does the clock show?',
+      l10Big: 'Clock',
+      l10Aria: 'Analog clock face',
+      l10OptionsAria: 'Clock time options',
+      l10Empty: 'Pick a time first.',
+      l10Wrong: 'Look again — the short hand shows the hour.',
+
+      l11Small: 'Drag the knob all the way to the right',
+      l11Big: 'Slide to Verify',
+      l11Slide: 'Slide to verify',
+      l11Aria: 'Slide knob',
+      l11Early: 'Not all the way — slide it to the far right.',
+      l11Hint: 'Drag all the way to the right',
+
+      l12Small: 'Tap the arrows in this order',
+      l12Big: 'Arrow Code',
+      l12Aria: 'Arrow pad',
+      l12Hint: 'Wrong order resets the code',
+      l12Wrong: 'Wrong order — try again.',
+      dirUp: 'Up',
+      dirDown: 'Down',
+      dirLeft: 'Left',
+      dirRight: 'Right',
+
+      l13Small: 'Pick the color of the ink, not the word',
+      l13Big: 'Color Trick',
+      l13Word: 'YELLOW',
+      l13Aria: 'Color trick puzzle',
+      colorRed: 'Red',
+      colorYellow: 'Yellow',
+      colorBlue: 'Blue',
+      colorGreen: 'Green',
+      l13Empty: 'Pick a color first.',
+      l13Read: 'You read the word — pick the ink color instead.',
+      l13Wrong: 'Look closely at the color of the letters.',
+
+      l14Small: 'Unscramble the letters to make a word',
+      l14Big: 'Scrambled Word',
+      l14Aria: 'Scrambled letters',
+      l14Placeholder: 'Type the word...',
+      l14InputAria: 'Type the unscrambled word',
+      l14Hint: 'Hint: not a human',
+      l14Empty: 'Type your answer first.',
+      l14Wrong: 'Not quite — use all five letters.',
+
+      certKicker: 'Officialish Certificate',
+      certTitle: 'Certified Human',
+      certSub: 'This certifies that',
+      certDefaultName: 'A Certified Human',
+      certLine: 'is not a robot.',
+      certSealTop: 'VERIFIED',
+      certSealBottom: 'HUMAN',
+      certLevels: 'LEVELS',
+      certAccuracy: 'ACCURACY',
+      certTime: 'TIME',
+      certDateLabel: 'Date of Verification',
+      certCommittee: 'The Committee',
+      certDept: 'Dept. of Obviously Human',
+      certNote: 'No robots were harmed in the making of this certificate.',
+      certNameAria: 'Name on certificate',
+      playAgain: 'Play again',
+      copyResult: 'Copy result',
+      copied: 'Copied!',
+      copyManual: 'Press Ctrl+C',
+      copyShare: "I'm Not a Robot — cleared {levels} levels in {time} with {accuracy}% accuracy. Can you prove you're human?"
+    },
+    zh: {
+      docTitle: '我不是机器人',
+      heroTitle: '我不是机器人',
+      footer: '粉丝向致敬作品，灵感来自 <a href="https://neal.fun/not-a-robot/" target="_blank" rel="noopener">neal.fun/not-a-robot</a>。与 Neal Agarwal 无关。',
+      langButton: 'English',
+      langAria: 'Switch to English',
+      poweredBy: '技术支持：豆包',
+      verified: '验证通过。',
+      verifiedBtn: '已验证 ✓',
+      tryAgain: '请再试一次。',
+      reset: '重置',
+      resetSelection: '重置选择',
+      resetPuzzle: '重置拼图',
+      verify: '验证',
+
+      rcAria: '我不是机器人',
+      rcLabel: '我不是机器人',
+      rcPrivacy: '隐私权 - 条款',
+
+      l2Small: '请选择所有包含以下内容的方格',
+      l2Big: '停止标志',
+      l2Aria: '停止标志图片网格',
+      squareN: '第 {n} 格',
+      l2Empty: '请选择包含停止标志的方格。',
+      l2Wrong: '还不对——注意标志的每个角。',
+
+      l3Small: '请输入你看到的字符',
+      l3Big: '歪歪扭扭',
+      l3CanvasAria: '扭动的验证码文字',
+      l3Placeholder: '输入字母...',
+      l3InputAria: '输入你看到的字符',
+      submit: '提交',
+      l3Hint: '区分大小写',
+      l3NewCode: '换一组',
+      l3Empty: '请先输入字符。',
+      l3Wrong: '不正确——注意区分大小写。',
+
+      l4Small: '请选择所有包含以下内容的方格',
+      l4Big: '蔬菜',
+      l4Aria: '蔬菜图片网格',
+      itemTomato: '番茄',
+      itemCarrot: '胡萝卜',
+      itemOnion: '红洋葱',
+      itemBanana: '香蕉',
+      itemGrape: '葡萄',
+      itemCorn: '玉米',
+      itemAvocado: '牛油果',
+      itemPotato: '土豆先生',
+      itemEggplant: '茄子',
+      l4Wrong: '还不对——再检查一遍每个方格。',
+      l4Empty: '请先选择蔬菜。',
+      l4Tomato: '注意：番茄在植物学上算水果（答案也这么认为）。',
+      l4Potato: '土豆先生是玩具，不是蔬菜。',
+      l4Fruit: '从植物学上说，这些是水果。再试试。',
+      l4Missing: '还漏了蔬菜。',
+
+      l5Small: '拼回完整的',
+      l5Big: '十字路口',
+      l5Aria: '旋转十字路口拼图',
+      tileRotate: '旋转第 {n} 块',
+      l5Tiles: '还剩 {n} 块',
+      l5Tile: '还剩 {n} 块',
+      l5Aligned: '全部对齐——点击验证。',
+      l5OneLeft: '还有一块没转正，点它继续旋转。',
+      l5ManyLeft: '还有 {n} 块没转正，继续点，直到提示全部对齐。',
+
+      l6Small: '赢下这局',
+      l6Big: '井字棋',
+      l6Aria: '井字棋棋盘',
+      l6Reset: '重置棋盘并先手',
+      l6ResetTitle: '重置棋盘',
+      l6Win: '你赢了！点击验证。',
+      l6Lose: '你输了。试试重置棋盘。',
+      l6Draw: '平局。机器不会犯错——试试重置棋盘。',
+      l6FairStart: '你先手。先占中心，再占对角。',
+      l6DrawNotWin: '平局不算赢。',
+      l6MachineWon: '机器赢了。重置棋盘，拿到先手再试。',
+      l6WinFirst: '请先赢下这局。',
+
+      l7Small: '找出这些单词',
+      l7Big: 'Stop、Sign 和 Bike',
+      l7Aria: '找单词网格，10 行 10 列字母',
+      cellAria: '第 {r} 行第 {c} 列：{ch}',
+      l7Reset: '清除选择',
+      l7Straight: '单词只能横、竖或斜着连成直线。',
+      l7AllFound: '三个单词都找到了！点击验证。',
+      l7Found: '已找到 {hit}，还剩 {n} 个。',
+      l7Already: '{hit} 已经找过了。',
+      l7NotWord: '这不在单词表里，再试试。',
+      l7FindFirst: '请先找出三个单词：STOP、SIGN 和 BIKE。',
+
+      l8Small: '按住按钮，直到圆圈填满',
+      l8Big: '长按按钮',
+      l8Aria: '按住进行验证',
+      l8Hold: '按住',
+      l8Early: '松手太早了——按住不放，直到圆圈填满。',
+      l8Hint: '按住一小会儿别松手',
+
+      l9Small: '在狗群里找出',
+      l9Big: '猫',
+      l9Aria: '在狗群里找猫',
+      l9Cell: '第 {r} 行第 {c} 列',
+      l9Empty: '请先找到猫。',
+      l9Wrong: '那是一只狗，继续找。',
+      l9Found: '找到猫了！点击验证。',
+
+      l10Small: '时钟显示的是几点？',
+      l10Big: '看时钟',
+      l10Aria: '指针式时钟表盘',
+      l10OptionsAria: '时钟时间选项',
+      l10Empty: '请先选择一个时间。',
+      l10Wrong: '再看看——短针指的是小时。',
+
+      l11Small: '把滑块一直拖到最右边',
+      l11Big: '滑动验证',
+      l11Slide: '向右滑动验证',
+      l11Aria: '滑动滑块',
+      l11Early: '还没到最右边——一直滑到头。',
+      l11Hint: '一直拖到最右边',
+
+      l12Small: '按顺序点击下面的箭头',
+      l12Big: '箭头密码',
+      l12Aria: '方向箭头键盘',
+      l12Hint: '顺序错了会清空重来',
+      l12Wrong: '顺序不对——再来一次。',
+      dirUp: '上',
+      dirDown: '下',
+      dirLeft: '左',
+      dirRight: '右',
+
+      l13Small: '选出墨水的颜色，而不是字面的意思',
+      l13Big: '颜色陷阱',
+      l13Word: '黄',
+      l13Aria: '颜色陷阱题',
+      colorRed: '红色',
+      colorYellow: '黄色',
+      colorBlue: '蓝色',
+      colorGreen: '绿色',
+      l13Empty: '请先选择一种颜色。',
+      l13Read: '你选了字面的意思——要看墨水的颜色。',
+      l13Wrong: '仔细看字母的颜色。',
+
+      l14Small: '把打乱的字母拼成一个单词',
+      l14Big: '字母重组',
+      l14Aria: '打乱的字母',
+      l14Placeholder: '输入单词...',
+      l14InputAria: '输入拼好的单词',
+      l14Hint: '提示：不是人类',
+      l14Empty: '请先输入答案。',
+      l14Wrong: '还不对——把五个字母都用上。',
+
+      certKicker: '非官方认证证书',
+      certTitle: '认证人类',
+      certSub: '兹证明',
+      certDefaultName: '一位认证人类',
+      certLine: '不是机器人。',
+      certSealTop: '已验证',
+      certSealBottom: '人类',
+      certLevels: '关卡',
+      certAccuracy: '准确率',
+      certTime: '用时',
+      certDateLabel: '验证日期',
+      certCommittee: '验证委员会',
+      certDept: '显然是人类部门',
+      certNote: '制作本证书的过程中没有任何机器人受到伤害。',
+      certNameAria: '证书上的名字',
+      playAgain: '再玩一次',
+      copyResult: '复制成绩',
+      copied: '已复制！',
+      copyManual: '请按 Ctrl+C',
+      copyShare: '我不是机器人——以 {accuracy}% 准确率通关 {levels} 关，用时 {time}。你能证明自己是人类吗？'
+    }
+  };
+  const LEVEL_NAMES = {
+    en: ['Checkbox', 'Stop Signs', 'Wiggles', 'Vegetables', 'Rotation', 'XOXO', 'Word Search', 'Hold', 'Find the Cat', 'Clock', 'Slide', 'Arrow Code', 'Color Trick', 'Scrambled Word', 'Certified Human'],
+    zh: ['勾选框', '停止标志', '歪歪扭扭', '蔬菜', '旋转', '井字棋', '找单词', '长按', '找猫', '看时钟', '滑动验证', '箭头密码', '颜色陷阱', '字母重组', '认证人类']
+  };
+  let lang = 'en';
+  try{ lang = localStorage.getItem('nar-lang') === 'zh' ? 'zh' : 'en'; }catch(e){}
+  function t(key, vars){
+    let s = STR[lang][key];
+    if(s == null) s = STR.en[key];
+    if(s == null) return key;
+    if(vars) for(const k in vars) s = s.split('{' + k + '}').join(String(vars[k]));
+    return s;
+  }
+  function levelTitle(n){
+    return lang === 'zh' ? '第 ' + n + ' 关：' + LEVEL_NAMES.zh[n - 1] : 'Level ' + n + ': ' + LEVEL_NAMES.en[n - 1];
+  }
+  function syncChrome(){
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = t('docTitle');
+    const h = $('#heroTitle'); if(h) h.textContent = t('heroTitle');
+    const f = $('#foot'); if(f) f.innerHTML = t('footer');
+    const b = $('#langBtn'); if(b) b.setAttribute('aria-label', t('langAria'));
+    const l = $('#langLabel'); if(l) l.textContent = t('langButton');
+    const p = $('#poweredLabel'); if(p) p.textContent = t('poweredBy');
+  }
+
+  let runId = 0;
+  let cleanups = [];
+  let suppressCertConfetti = false;
+  let state = { level: 1, checks: 0, fails: 0, startedAt: Date.now(), certName: '' };
+
+  function cleanup(){
+    runId++;
+    cleanups.forEach(fn => { try{ fn(); }catch(e){} });
+    cleanups = [];
+  }
+  function later(fn, ms){
+    const id = runId;
+    const t = setTimeout(() => { if(id === runId) fn(); }, ms);
+    cleanups.push(() => clearTimeout(t));
+    return t;
+  }
+  function raf(fn){
+    const id = runId;
+    let handle = 0;
+    const loop = t => { if(id !== runId) return; fn(t); handle = requestAnimationFrame(loop); };
+    handle = requestAnimationFrame(loop);
+    cleanups.push(() => cancelAnimationFrame(handle));
+  }
+  function listen(target, type, handler, opts){
+    target.addEventListener(type, handler, opts);
+    cleanups.push(() => target.removeEventListener(type, handler, opts));
+  }
+
+  const ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_RESET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.2 8.6A8.2 8.2 0 1 0 20.2 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19.7 3.8v5.2h-5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_BOT = '<svg class="cert-bot" viewBox="0 0 40 44" aria-hidden="true"><circle cx="20" cy="5" r="3.6" fill="#4a8df8"/><rect x="18.6" y="7" width="2.8" height="5.4" rx="1.4" fill="#4a8df8"/><rect x="7" y="11.5" width="26" height="23" rx="5.6" fill="#4a8df8"/><rect x="2.5" y="18.5" width="4.5" height="7.5" rx="2.25" fill="#4a8df8"/><rect x="33" y="18.5" width="4.5" height="7.5" rx="2.25" fill="#4a8df8"/><circle cx="15" cy="21" r="2.7" fill="#fff"/><circle cx="25" cy="21" r="2.7" fill="#fff"/><rect x="15.5" y="27.5" width="9" height="4.4" rx="1.4" fill="#fff"/></svg>';
+
+  /* ============================================================
+     Feedback / verify / success plumbing
+     ============================================================ */
+  function fbSet(el, msg, kind){
+    if(!el) return;
+    el.textContent = msg || '';
+    el.classList.remove('show', 'ok', 'info');
+    if(msg){
+      el.classList.add('show');
+      if(kind === 'ok') el.classList.add('ok');
+      if(kind === 'info') el.classList.add('info');
+    }
+  }
+  function shake(card){
+    if(!card) return;
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    setTimeout(() => card.classList.remove('shake'), 430);
+  }
+  // Records a Verify/Submit press. Returns true when correct.
+  function verifyAttempt(pass){
+    state.checks++;
+    if(!pass) state.fails++;
+    return pass;
+  }
+  function passLevel(card, btn, delay){
+    if(card) card.classList.add('passed');
+    if(btn){
+      btn.disabled = true;
+      btn.textContent = t('verifiedBtn');
+    }
+    kickConfetti(24);
+    later(() => goLevel(state.level + 1), delay || 780);
+  }
+  function failLevel(card, fb, msg){
+    fbSet(fb, msg || t('tryAgain'), 'error');
+    shake(card);
+  }
+  function capturePointer(el, e){
+    try{ el.setPointerCapture(e.pointerId); }catch(err){}
+  }
+
+  /* ============================================================
+     LEVEL 1 — Checkbox (pixel-faithful reCAPTCHA widget)
+     ============================================================ */
+  function renderCheckbox(){
+    stage.innerHTML = `
+      <div class="recaptcha" id="rcCard">
+        <button class="rc-box" id="rcBox" type="button" aria-label="${t('rcAria')}"></button>
+        <div class="rc-label">${t('rcLabel')}</div>
+        <div class="rc-brand" aria-hidden="true">
+          <svg viewBox="0 0 64 56">
+            <path fill="#4a7df0" d="M35 5c8.8 0 16.4 4.7 20.6 11.8L61 11v22H39.5l6.7-6.7C42.6 22.4 39.1 20 35 20c-7.1 0-13 4.8-14.7 11.3l-8.9-2.2C14 16.7 23.4 5 35 5z"/>
+            <path fill="#a7a7a7" d="M29 51c-8.8 0-16.4-4.7-20.6-11.8L3 45V23h21.5l-6.7 6.7C21.4 33.6 24.9 36 29 36c7.1 0 13-4.8 14.7-11.3l8.9 2.2C47 39.3 37.6 51 29 51z"/>
+            <path fill="#5a86f2" d="M55.6 16.8L61 11v8.8z"/>
+            <path fill="#8c8c8c" d="M8.4 39.2L3 45v-8.8z"/>
+          </svg>
+          <div class="rc-name">reCAPTCHA</div>
+          <div class="rc-links">${t('rcPrivacy')}</div>
+        </div>
+      </div>`;
+    const box = $('#rcBox'), card = $('#rcCard');
+    const spinner = '<svg class="rc-spinner" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="#e3e3e3" stroke-width="3.6"/><path d="M16 4.5A11.5 11.5 0 0 1 27.5 16" fill="none" stroke="#2f6fe4" stroke-width="3.6" stroke-linecap="round"/><path d="M16 27.5A11.5 11.5 0 0 1 4.5 16" fill="none" stroke="#7fb0fb" stroke-width="3.6" stroke-linecap="round"/></svg>';
+    const check = '<svg class="rc-check" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 25.5l10.6 10.2L40.5 12" fill="none" stroke="#24994f" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    let clicked = false;
+
+    box.addEventListener('click', () => {
+      if(clicked) return;
+      clicked = true;
+      box.classList.add('busy');
+      box.disabled = true;
+      box.innerHTML = spinner;
+      later(() => {
+        box.classList.remove('busy');
+        box.classList.add('passed');
+        box.innerHTML = check;
+        card.classList.add('checked');
+        state.checks++;
+        later(() => {
+          kickConfetti(14);
+          goLevel(2);
+        }, 900);
+      }, 1250);
+    });
+  }
+
+  /* ============================================================
+     LEVEL 2 — Stop Signs
+     ============================================================ */
+  function renderStopSigns(){
+    stage.innerHTML = `
+      <div class="card" id="card">
+        <div class="prompt">
+          <div class="prompt-small">${t('l2Small')}</div>
+          <div class="prompt-big">${t('l2Big')}</div>
+        </div>
+        <div class="stop-scene">
+          <svg class="scene-svg" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><use href="#stopScene"/></svg>
+          <div class="stop-grid" id="grid" role="group" aria-label="${t('l2Aria')}"></div>
+        </div>
+        <div class="feedback" id="fb" role="status"></div>
+        <div class="card-foot">
+          <button class="reset-btn" id="reset" type="button" aria-label="${t('resetSelection')}" title="${t('reset')}">${ICON_RESET}</button>
+          <button class="btn" id="verify" type="button">${t('verify')}</button>
+        </div>
+      </div>`;
+
+    const card = $('#card'), fb = $('#fb'), grid = $('#grid');
+    const CORRECT = new Set([6, 7, 10, 11]);
+    const selected = new Set();
+    let done = false;
+
+    for(let i = 0; i < 16; i++){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tile';
+      b.dataset.i = i;
+      b.setAttribute('aria-label', t('squareN', { n: i + 1 }));
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `<span class="check">${ICON_CHECK}</span>`;
+      b.addEventListener('click', () => {
+        if(done) return;
+        if(selected.has(i)){ selected.delete(i); b.classList.remove('selected'); b.setAttribute('aria-pressed', 'false'); }
+        else { selected.add(i); b.classList.add('selected'); b.setAttribute('aria-pressed', 'true'); }
+        fbSet(fb, '');
+      });
+      grid.appendChild(b);
+    }
+
+    $('#reset').addEventListener('click', () => {
+      if(done) return;
+      selected.clear();
+      $$('.tile', grid).forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-pressed', 'false'); });
+      fbSet(fb, '');
+    });
+
+    $('#verify').addEventListener('click', () => {
+      if(done) return;
+      const ok = selected.size === CORRECT.size && [...selected].every(i => CORRECT.has(i));
+      if(verifyAttempt(ok)){
+        done = true;
+        fbSet(fb, t('verified'), 'ok');
+        passLevel(card, $('#verify'));
+      } else {
+        failLevel(card, fb, selected.size === 0 ? t('l2Empty') : t('l2Wrong'));
+      }
+    });
+  }
+
+  /* ============================================================
+     LEVEL 3 — Wiggles
+     ============================================================ */
+  function renderWiggles(){
+    stage.innerHTML = `
+      <div class="card" id="card">
+        <div class="prompt">
+          <div class="prompt-small">${t('l3Small')}</div>
+          <div class="prompt-big">${t('l3Big')}</div>
+        </div>
+        <div class="wiggle-pad">
+          <canvas id="wiggle" width="920" height="344" aria-label="${t('l3CanvasAria')}"></canvas>
+        </div>
+        <div class="answer-row">
+          <input class="text-input" id="answer" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${t('l3Placeholder')}" aria-label="${t('l3InputAria')}">
+          <button class="btn tall" id="submit" type="button">${t('submit')}</button>
+        </div>
+        <div class="feedback" id="fb" role="status"></div>
+        <div class="card-foot only-reset">
+          <button class="reset-btn" id="reset" type="button" aria-label="${t('l3NewCode')}" title="${t('l3NewCode')}">${ICON_RESET}</button>
+          <span class="hint">${t('l3Hint')}</span>
+        </div>
+      </div>`;
+
+    const card = $('#card'), fb = $('#fb'), input = $('#answer'), canvas = $('#wiggle');
+    const ctx = canvas.getContext('2d');
+    const POOL = ['YHRPCD', '4KX9BM', 'WG7TQN', 'M8ZRPH'];
+    let poolIndex = 0;
+    let word = POOL[0];
+    let done = false;
+    const BASE_ROT = [-0.18, 0.14, -0.10, 0.20, -0.16, 0.11];
+    const DOTS = [];
+    for(let i = 0; i < 46; i++){
+      DOTS.push({ x: (i * 83 + 37) % 460, y: (i * 47 + 19) % 172, r: (i % 3) * .35 + .45, a: .10 + (i % 5) * .025 });
+    }
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function draw(ms){
+      const t = reduced ? 0 : ms / 1000;
+      ctx.setTransform(2, 0, 0, 2, 0, 0);
+      ctx.clearRect(0, 0, 460, 172);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 460, 172);
+
+      // background speckle
+      for(const d of DOTS){
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(40,40,40,' + d.a + ')';
+        ctx.fill();
+      }
+
+      // three wavering interference lines
+      ctx.lineWidth = 2;
+      for(let l = 0; l < 3; l++){
+        ctx.beginPath();
+        ctx.strokeStyle = l === 1 ? '#c9d8f2' : '#dcdcdc';
+        for(let x = 0; x <= 460; x += 5){
+          const y = 30 + l * 55 + Math.sin(x / 46 + t * 1.5 + l * 1.7) * (10 + l * 2) + Math.sin(x / 19 - t * 1.1 + l) * 3;
+          if(x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // wobbling characters
+      const chars = word.split('');
+      for(let i = 0; i < chars.length; i++){
+        const x = 57 + i * 69.2 + Math.sin(t * 1.25 + i * 0.8) * 2.4;
+        const y = 104 + Math.sin(t * 1.75 + i * 0.95) * 8.5 + Math.cos(i * 1.7) * 4;
+        const rot = BASE_ROT[i % BASE_ROT.length] + Math.sin(t * 1.35 + i * 0.7) * 0.11;
+        const sy = 1 + Math.sin(t * 1.5 + i * 1.1) * 0.07;
+        const sx = 1 + Math.cos(t * 1.2 + i * 0.6) * 0.06;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.scale(sx, sy);
+        ctx.font = '700 62px Georgia, "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#262626';
+        ctx.fillText(chars[i], 0, 0);
+        ctx.restore();
+      }
+    }
+    raf(draw);
+
+    function submit(){
+      if(done) return;
+      const val = input.value.trim();
+      if(!val){
+        fbSet(fb, t('l3Empty'), 'error');
+        input.focus();
+        return;
+      }
+      const ok = val === word;
+      if(verifyAttempt(ok)){
+        done = true;
+        fbSet(fb, t('verified'), 'ok');
+        passLevel(card, $('#submit'));
+      } else {
+        failLevel(card, fb, t('l3Wrong'));
+        input.select();
+      }
+    }
+    $('#submit').addEventListener('click', submit);
+    input.addEventListener('keydown', e => { if(e.key === 'Enter') submit(); });
+    input.addEventListener('input', () => fbSet(fb, ''));
+    $('#reset').addEventListener('click', () => {
+      if(done) return;
+      poolIndex = (poolIndex + 1) % POOL.length;
+      word = POOL[poolIndex];
+      input.value = '';
+      fbSet(fb, '');
+      input.focus();
+    });
+    if(window.matchMedia && window.matchMedia('(hover: hover)').matches){
+      later(() => input.focus({ preventScroll: true }), 60);
+    }
+  }
+
+  /* ============================================================
+     LEVEL 4 — Vegetables
+     ============================================================ */
+  function renderVegetables(){
+    const items = [
+      { key:'tomato',  label:t('itemTomato'),   emoji:'🍅', tilt:'-6deg',  bg:'linear-gradient(145deg,#d7e4b6,#a9c780 55%,#7fa25d)' },
+      { key:'carrot',  label:t('itemCarrot'),   emoji:'🥕', tilt:'-12deg', bg:'linear-gradient(145deg,#ffffff,#f2eee6)', extra:'🥕' },
+      { key:'onion',   label:t('itemOnion'),    emoji:'🧅', tilt:'8deg',   bg:'linear-gradient(145deg,#fde6ee,#ffffff 72%)' },
+      { key:'banana',  label:t('itemBanana'),   emoji:'🍌', tilt:'10deg',  bg:'linear-gradient(145deg,#c9ddaa,#eef5df)' },
+      { key:'grape',   label:t('itemGrape'),    emoji:'🍇', tilt:'-8deg',  bg:'linear-gradient(145deg,#f3e7cd,#fffaf0)' },
+      { key:'corn',    label:t('itemCorn'),     emoji:'🌽', tilt:'-14deg', bg:'linear-gradient(145deg,#d8e5b4,#f6f8e9)' },
+      { key:'avocado', label:t('itemAvocado'),  emoji:'🥑', tilt:'7deg',   bg:'linear-gradient(145deg,#ead9c2,#fcf7ef)' },
+      { key:'potato',  label:t('itemPotato'),   special:true,            bg:'linear-gradient(145deg,#c6d4ee,#e9effb)' },
+      { key:'eggplant',label:t('itemEggplant'), emoji:'🍆', tilt:'-10deg', bg:'linear-gradient(145deg,#f5f5f5,#ffffff)' }
+    ];
+    const potato = `
+      <svg class="potato-svg" viewBox="0 0 124 132" aria-hidden="true">
+        <circle cx="25" cy="76" r="8" fill="#e39aa3"/><circle cx="99" cy="76" r="8" fill="#e39aa3"/>
+        <ellipse cx="44" cy="121" rx="14" ry="7" fill="#3e6fb8"/><ellipse cx="80" cy="121" rx="14" ry="7" fill="#3e6fb8"/>
+        <ellipse cx="62" cy="78" rx="34" ry="40" fill="#b9804f"/>
+        <ellipse cx="62" cy="78" rx="34" ry="40" fill="none" stroke="#98633b" stroke-width="2"/>
+        <ellipse cx="62" cy="40" rx="27" ry="6" fill="#1d1d1d"/>
+        <rect x="45" y="16" width="34" height="25" rx="4" fill="#272727"/>
+        <rect x="45" y="33" width="34" height="5" fill="#3c3c3c"/>
+        <ellipse cx="51" cy="64" rx="7" ry="8" fill="#ffffff"/><ellipse cx="73" cy="64" rx="7" ry="8" fill="#ffffff"/>
+        <circle cx="53" cy="65" r="3" fill="#222222"/><circle cx="71" cy="65" r="3" fill="#222222"/>
+        <path d="M44 54 Q51 50 58 54 M66 54 Q73 50 80 54" stroke="#4a2e1c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="62" cy="76" rx="8.5" ry="6" fill="#e46f3d"/>
+        <path d="M62 86 Q52 80 45 88 Q52 94 62 90 Q72 94 79 88 Q72 80 62 86Z" fill="#2b1d15"/>
+        <path d="M55 99 Q62 104 69 99" stroke="#5a2a1c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <g stroke="#8e99ad" stroke-width="3" fill="none"><path d="M96 56h7"/><circle cx="107" cy="52" r="5"/><circle cx="107" cy="62" r="5"/></g>
+      </svg>`;
+
+    stage.innerHTML = `
+      <div class="card" id="card">
+        <div class="prompt">
+          <div class="prompt-small">${t('l4Small')}</div>
+          <div class="prompt-big">${t('l4Big')}</div>
+        </div>
+        <div class="grid g3" id="grid" role="group" aria-label="${t('l4Aria')}">
+          ${items.map(it => `
+            <button class="tile" type="button" data-key="${it.key}" aria-label="${it.label}" aria-pressed="false" style="background:${it.bg}">
+              <span class="v-art">
+                ${it.special ? potato : `<span class="v-emoji" style="--tilt:${it.tilt}">${it.emoji}</span>${it.extra ? `<span class="v-emoji small" style="--tilt:24deg">${it.extra}</span>` : ''}`}
+              </span>
+              <span class="check">${ICON_CHECK}</span>
+            </button>`).join('')}
+        </div>
+        <div class="feedback" id="fb" role="status"></div>
+        <div class="card-foot">
+          <button class="reset-btn" id="reset" type="button" aria-label="${t('resetSelection')}" title="${t('reset')}">${ICON_RESET}</button>
+          <button class="btn" id="verify" type="button">${t('verify')}</button>
+        </div>
+      </div>`;
+
+    const card = $('#card'), fb = $('#fb');
+    const CORRECT = new Set(['carrot', 'onion', 'corn', 'eggplant']);
+    const selected = new Set();
+    let done = false;
+
+    $$('.tile', card).forEach(tile => {
+      tile.addEventListener('click', () => {
+        if(done) return;
+        const k = tile.dataset.key;
+        if(selected.has(k)){ selected.delete(k); tile.classList.remove('selected'); tile.setAttribute('aria-pressed', 'false'); }
+        else { selected.add(k); tile.classList.add('selected'); tile.setAttribute('aria-pressed', 'true'); }
+        fbSet(fb, '');
+      });
+    });
+    $('#reset').addEventListener('click', () => {
+      if(done) return;
+      selected.clear();
+      $$('.tile', card).forEach(t => { t.classList.remove('selected'); t.setAttribute('aria-pressed', 'false'); });
+      fbSet(fb, '');
+    });
+    $('#verify').addEventListener('click', () => {
+      if(done) return;
+      const ok = selected.size === CORRECT.size && [...selected].every(k => CORRECT.has(k));
+      if(verifyAttempt(ok)){
+        done = true;
+        fbSet(fb, t('verified'), 'ok');
+        passLevel(card, $('#verify'));
+      } else {
+        let msg = t('l4Wrong');
+        if(selected.size === 0) msg = t('l4Empty');
+        else if(selected.has('tomato')) msg = t('l4Tomato');
+        else if(selected.has('potato')) msg = t('l4Potato');
+        else if(selected.has('avocado') || selected.has('banana') || selected.has('grape')) msg = t('l4Fruit');
+        else if(!selected.has('eggplant') || !selected.has('corn') || !selected.has('onion') || !selected.has('carrot')) msg = t('l4Missing');
+        failLevel(card, fb, msg);
+      }
+    });
+  }
+
+  /* ============================================================
+     LEVEL 5 — Rotation
+     ============================================================ */
+  function renderRotation(){
+    // rotations are in 90° clicks. Center tile starts solved (it is rotationally ambiguous).
+    // Only five tiles are scrambled so the puzzle stays friendly.
+    const START = [1, 0, 2, 3, 0, 2, 0, 3, 0];
+    let rots = START.slice();
+    let done = false;
+
+    stage.innerHTML = `
+      <div class="card" id="card">
+        <div class="prompt">
+          <div class="prompt-small">${t('l5Small')}</div>
+          <div class="prompt-big">${t('l5Big')}</div>
+        </div>
+        <div class="rot-grid" id="grid" role="group" aria-label="${t('l5Aria')}">
+          ${START.map((_, i) => {
+            const r = Math.floor(i / 3), c = i % 3;
+            return `<button class="rot-tile" type="button" data-i="${i}" aria-label="${t('tileRotate', { n: i + 1 })}">
+              <span class="rot-wrap">
+                <svg class="rot-scene" viewBox="0 0 300 300" style="left:${-c * 100}%;top:${-r * 100}%" aria-hidden="true"><use href="#roadScene"/></svg>
+              </span>
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="feedback" id="fb" role="status"><span style="display:inline-block;width:0;height:0"></span></div>
+        <div class="card-foot">
+          <button class="reset-btn" id="reset" type="button" aria-label="${t('resetPuzzle')}" title="${t('reset')}">${ICON_RESET}</button>
+          <span class="hint" id="rotHint" role="status"></span>
+          <button class="btn" id="verify" type="button">${t('verify')}</button>
+        </div>
+      </div>`;
+
+    const card = $('#card'), fb = $('#fb'), hint = $('#rotHint'), tiles = $$('.rot-tile', card);
+    function remaining(){ return rots.filter(v => ((v % 4) + 4) % 4 !== 0).length; }
+    function updateHint(){
+      const n = remaining();
+      if(n === 0){
+        hint.textContent = t('l5Aligned');
+        hint.style.color = '#23994f';
+      } else {
+        hint.textContent = t(n === 1 ? 'l5Tile' : 'l5Tiles', { n });
+        hint.style.color = '';
+      }
+    }
+    function paint(){
+      tiles.forEach((t, i) => {
+        $('.rot-wrap', t).style.transform = 'rotate(' + (rots[i] * 90) + 'deg)';
+      });
+      updateHint();
+    }
+    function solved(){ return remaining() === 0; }
+    paint();
+
+    tiles.forEach((tile, i) => {
+      tile.addEventListener('click', () => {
+        if(done) return;
+        rots[i] = (rots[i] + 1) % 4;
+        paint();
+        fbSet(fb, '');
+      });
+    });
+    $('#reset').addEventListener('click', () => {
+      if(done) return;
+      rots = START.slice();
+      paint();
+      fbSet(fb, '');
+    });
+    $('#verify').addEventListener('click', () => {
+      if(done) return;
+      const ok = solved();
+      if(verifyAttempt(ok)){
+        done = true;
+        fbSet(fb, t('verified'), 'ok');
+        passLevel(card, $('#verify'));
+      } else {
+        const wrong = remaining();
+        failLevel(card, fb, wrong === 1 ? t('l5OneLeft') : t('l5ManyLeft', { n: wrong }));
+      }
+    });
+  }
+
+  /* ============================================================
+     LEVEL 6 — XOXO (Tic Tac Toe)
+     ============================================================ */
+  function renderTicTacToe(){
+    stage.innerHTML = `
+      <div class="card mid" id="card">
+        <div class="prompt">
+          <div class="prompt-small">${t('l6Small')}</div>
+          <div class="prompt-big">${t('l6Big')}</div>
+        </div>
+        <div class="ttt-grid" id="grid" role="group" aria-label="${t('l6Aria')}">
+          ${Array.from({length: 9}, (_, i) => `
+            <button class="ttt-tile" type="button" data-i="${i}" aria-label="${t('squareN', { n: i + 1 })}">
+              <span class="mark-slot"></span>
+              <span class="check">${ICON_CHECK}</span>
+            </button>`).join('')}
+          <svg class="ttt-line" id="winLine" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="0" x2="0" y2="0" stroke="#8a8a8a" stroke-width="1" stroke-linecap="round" opacity="0"/>
+          </svg>
+        </div>
+        <div class="feedback" id="fb" role="status"></div>
+        <div class="card-foot">
+          <button class="reset-btn" id="reset" type="button" aria-label="${t('l6Reset')}" title="${t('l6ResetTitle')}">${ICON_RESET}</button>
+          <button class="btn" id="verify" type="button">${t('verify')}</button>
+        </div>
+      </div>`;
+
+    const card = $('#card'), fb = $('#fb');
+    const tiles = $$('.ttt-tile', card);
+    const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    const X_SVG = '<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 14L50 50M50 14L14 50" fill="none" stroke="#161616" stroke-width="3.8" stroke-linecap="round"/></svg>';
+    const O_SVG = '<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20.5" fill="none" stroke="#df3f3f" stroke-width="3.8"/></svg>';
+
+    // O opens in the center, so the first game is rigged. Refresh lets X go first.
+    let board, turn, done, finished, fairMode, aiTimer = null;
+
+    function startGame(fair){
+      if(aiTimer){ clearTimeout(aiTimer); aiTimer = null; }
+      fairMode = !!fair;
+      done = false;
+      finished = false;
+      board = fair ? Array(9).fill('') : ['', '', '', '', 'O', '', '', '', ''];
+      turn = 'X';
+      tiles.forEach(t => { t.classList.remove('filled', 'win'); t.disabled = false; $('.mark-slot', t).innerHTML = ''; });
+      $('#winLine line').setAttribute('opacity', '0');
+      fbSet(fb, fair ? t('l6FairStart') : '');
+      paintBoard();
+    }
+    function paintBoard(){
+      board.forEach((v, i) => {
+        const slot = $('.mark-slot', tiles[i]);
+        if(v && !slot.innerHTML) slot.innerHTML = v === 'X' ? X_SVG : O_SVG;
+        tiles[i].classList.toggle('filled', !!v);
+        tiles[i].disabled = !!v || finished || turn !== 'X';
+      });
+    }
+    function winnerOf(b){
+      for(const line of LINES){
+        const [a, c, d] = line;
+        if(b[a] && b[a] === b[c] && b[a] === b[d]) return { who: b[a], line };
+      }
+      return null;
+    }
+    function winningMove(b, who){
+      for(const line of LINES){
+        const vals = line.map(i => b[i]);
+        if(vals.filter(v => v === who).length === 2 && vals.includes('')){
+          return line[vals.indexOf('')];
+        }
+      }
+      return null;
+    }
+    function minimax(b, player){
+      const w = winnerOf(b);
+      if(w) return w.who === 'O' ? 10 : -10;
+      if(b.every(Boolean)) return 0;
+      if(player === 'O'){
+        let best = -Infinity;
+        for(let i = 0; i < 9; i++) if(!b[i]){
+          b[i] = 'O'; best = Math.max(best, minimax(b, 'X')); b[i] = '';
+        }
+        return best;
+      }
+      let best = Infinity;
+      for(let i = 0; i < 9; i++) if(!b[i]){
+        b[i] = 'X'; best = Math.min(best, minimax(b, 'O')); b[i] = '';
+      }
+      return best;
+    }
+    function perfectAiMove(){
+      let best = -Infinity, move = -1;
+      for(let i = 0; i < 9; i++) if(!board[i]){
+        board[i] = 'O';
+        const s = minimax(board, 'X');
+        board[i] = '';
+        if(s > best){ best = s; move = i; }
+      }
+      return move;
+    }
+    function fairAiMove(){
+      const empties = [];
+      for(let i = 0; i < 9; i++) if(!board[i]) empties.push(i);
+      // 1) take a win
+      const win = winningMove(board, 'O');
+      if(win != null) return win;
+      const oCount = board.filter(v => v === 'O').length;
+      const xCount = board.filter(v => v === 'X').length;
+      // 2) opening: take a corner when available
+      if(oCount === 0){
+        const corners = [0, 2, 6, 8].filter(i => empties.includes(i));
+        if(corners.length) return corners[0];
+      }
+      // 3) deliberate blunder on O's second move: play an edge, allowing a fork
+      if(oCount === 1 && xCount === 2){
+        const edges = [1, 3, 5, 7].filter(i => empties.includes(i));
+        if(edges.length) return edges[0];
+      }
+      // 4) block
+      const block = winningMove(board, 'X');
+      if(block != null) return block;
+      // 5) center, corners, anything
+      if(empties.includes(4)) return 4;
+      const corners = [0, 2, 6, 8].filter(i => empties.includes(i));
+      if(corners.length) return corners[0];
+      return empties[0];
+    }
+    function drawWinLine(line){
+      const a = line[0], b = line[2];
+      const ax = ((a % 3) + 0.5) / 3 * 100, ay = (Math.floor(a / 3) + 0.5) / 3 * 100;
+      const bx = ((b % 3) + 0.5) / 3 * 100, by = (Math.floor(b / 3) + 0.5) / 3 * 100;
+      const ln = $('#winLine line');
+      ln.setAttribute('x1', ax); ln.setAttribute('y1', ay);
+      ln.setAttribute('x2', bx); ln.setAttribute('y2', by);
+      ln.setAttribute('opacity', '.8');
+    }
+    function finishGame(result){
+      finished = true;
+      turn = null;
+      paintBoard();
+      if(result.who === 'X'){
+        result.line.forEach(i => tiles[i].classList.add('win'));
+        drawWinLine(result.line);
+        fbSet(fb, t('l6Win'), 'ok');
+      } else if(result.who === 'O'){
+        fbSet(fb, t('l6Lose'), 'error');
+        shake(card);
+      } else {
+        fbSet(fb, t('l6Draw'), 'error');
+      }
+    }
+    function place(i, who){
+      board[i] = who;
+      $('.mark-slot', tiles[i]).innerHTML = who === 'X' ? X_SVG : O_SVG;
+      tiles[i].classList.add('filled');
+      const w = winnerOf(board);
+      if(w){ finishGame(w); return true; }
+      if(board.every(Boolean)){ finishGame({ who: null, line: null }); return true; }
+      return false;
+    }
+    function aiTurn(){
+      aiTimer = null;
+      if(finished || done || turn !== 'O') return;
+      const move = fairMode ? fairAiMove() : perfectAiMove();
+      if(move < 0 || board[move]) return;
+      if(place(move, 'O')) return;
+      turn = 'X';
+      paintBoard();
+    }
+
+    tiles.forEach((tile, i) => {
+      tile.addEventListener('click', () => {
+        if(done || finished || turn !== 'X' || board[i]) return;
+        fbSet(fb, '');
+        if(place(i, 'X')) return;
+        turn = 'O';
+        paintBoard();
+        aiTimer = setTimeout(() => { if(runId === myRun) aiTurn(); }, 330);
+      });
+    });
+
+    const myRun = runId;
+    cleanups.push(() => { if(aiTimer) clearTimeout(aiTimer); });
+
+    $('#reset').addEventListener('click', () => {
+      if(done) return;
+      startGame(true);
+    });
+    $('#verify').addEventListener('click', () => {
+      if(done) return;
+      const w = winnerOf(board);
+      const ok = finished && w && w.who === 'X';
+      if(verifyAttempt(ok)){
+        done = true;
+        fbSet(fb, t('verified'), 'ok');
+        passLevel(card, $('#verify'));
+      } else {
+        const finalW = winnerOf(board);
+        let msg = t('l6WinFirst');
+        if(finished) msg = finalW && finalW.who === 'O' ? t('l6MachineWon') : t('l6DrawNotWin');
+        failLevel(card, fb, msg);
+      }
+    });
+    startGame(false);
+  }
+
+  /* ============================================================
+     LEVEL 7 — Word Search
+     ============================================================ */
+  function renderWordSearch(){
+    const SIZE = 10;
+    const WORDS = ['STOP', 'SIGN', 'BIKE'];
+    const PLACEMENTS = [
+      { word: 'STOP', r: 1, c: 0, dr: 0, dc: 1 },
+      { word: 'SIGN', r: 1, c: 4, dr: 0, dc: 1 },
+      { word: 'BIKE', r: 5, c: 7, dr: 1, dc: 0 }
+    ];
+    // deterministic fill so the puzzle is always fair and solvable
+    let seed = 20260101;
+    function nextRand(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    const FILLER = 'ROBOTHUMANCAPTCHAVERIFYHUMANQZXJKLWPYDFGUMBQ';
+    const letters = Array(SIZE * SIZE).fill('');
+    PLACEMENTS.forEach(p => {
+      for(let k = 0; k < p.word.length; k++){
+        letters[(p.r + p.dr * k) * SIZE + (p.c + p.dc * k)] = p.word[k];
+      }
+    });
+    for(let i = 0; i < letters.length; i++){
+      if(!letters[i]) letters[i] = FILLER[Math.floor(nextRand() * FILLER.length)];
+    }
+
+    stage.innerHTML = `
+      <div class="card" id="card">
+        <div class="prompt">
+          <div class="prompt-small">${t('l7Small')}</div>
+          <div class="prompt-big">${t('l7Big')}</div>
+          <div class="prompt-words" aria-hidden="true">
+            ${WORDS.map(w => `<span class="prompt-word" data-word="${w}">${w}</span>`).join('')}
+          </div>
+        </div>
+        <div class="ws-wrap" id="wsWrap">
+          <div class="ws-grid" id="wsGrid" role="group" aria-label="${t('l7Aria')}">
+            ${letters.map((ch, i) => `<button class="ws-cell" type="button" data-i="${i}" aria-label="${t('cellAria', { r: Math.floor(i / 10) + 1, c: (i % 10) + 1, ch })}">${ch}</button>`).join('')}
+          </div>
+          <svg class="ws-line" id="wsLine" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0"/></svg>
+        </div>
+        <div class="feedback" id="fb" role="status"></div>
+        <div class="card-foot">
+          <button class="reset-btn" id="reset" type="button" aria-label="${t('l7Reset')}" title="${t('l7Reset')}">${ICON_RESET}</button>
+          <button class="btn" id="verify" type="button">${t('verify')}</button>
+        </div>
+      </div>`;
+
+    const card = $('#card'), fb = $('#fb'), wrap = $('#wsWrap'), grid = $('#wsGrid');
+    const cells = $$('.ws-cell', grid);
+    const lineEl = $('#wsLine line');
+    const found = new Set();
+    let start = null, end = null, dragging = false, done = false;
+
+    function hideLine(){
+      lineEl.setAttribute('x1', 0); lineEl.setAttribute('y1', 0);
+      lineEl.setAttribute('x2', 0); lineEl.setAttribute('y2', 0);
+    }
+    function centers(a, b){
+      const g = grid.getBoundingClientRect();
+      const ra = cells[a].getBoundingClientRect(), rb = cells[b].getBoundingClientRect();
+      return {
+        x1: ra.left + ra.width / 2 - g.left, y1: ra.top + ra.height / 2 - g.top,
+        x2: rb.left + rb.width / 2 - g.left, y2: rb.top + rb.height / 2 - g.top
+      };
+    }
+    function drawLine(a, b){
+      if(a == null || b == null){ hideLine(); return; }
+      const p = centers(a, b);
+      lineEl.setAttribute('x1', p.x1); lineEl.setAttribute('y1', p.y1);
+      lineEl.setAttribute('x2', p.x2); lineEl.setAttribute('y2', p.y2);
+    }
+    function clearMarks(){
+      cells.forEach(c => c.classList.remove('sel', 'preview', 'bad'));
+      start = null; end = null; dragging = false;
+      hideLine();
+    }
+    function preview(){
+      cells.forEach(c => c.classList.remove('preview'));
+      if(start != null) cells[start].classList.add('sel');
+      if(end != null && end !== start) cells[end].classList.add('preview');
+      drawLine(start, end);
+    }
+    function cellFromPoint(x, y){
+      const el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.ws-cell') : null;
+    }
+    function markBad(list){
+      list.forEach(i => cells[i].classList.add('bad'));
+      setTimeout(() => list.forEach(i => cells[i].classList.remove('bad')), 380);
+    }
+    function validate(){
+      if(start == null || end == null || start === end){ clearMarks(); return; }
+      const ar = Math.floor(start / SIZE), ac = start % SIZE;
+      const br = Math.floor(end / SIZE), bc = end % SIZE;
+      let dr = br - ar, dc = bc - ac;
+      if(!(dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc))){
+        markBad([start, end]);
+        fbSet(fb, t('l7Straight'), 'error');
+        clearMarks();
+        return;
+      }
+      const steps = Math.max(Math.abs(dr), Math.abs(dc));
+      const sr = Math.sign(dr), sc = Math.sign(dc);
+      const idxs = [], chars = [];
+      for(let k = 0; k <= steps; k++){
+        const i = (ar + sr * k) * SIZE + (ac + sc * k);
+        idxs.push(i); chars.push(letters[i]);
+      }
+      const str = chars.join('');
+      const rev = chars.slice().reverse().join('');
+      const hit = WORDS.find(w => w === str || w === rev);
+      if(hit && !found.has(hit)){
+        found.add(hit);
+        idxs.forEach(i => cells[i].classList.add('found'));
+        const chip = $(`.prompt-word[data-word="${hit}"]`, card);
+        if(chip) chip.classList.add('found');
+        fbSet(fb, found.size === WORDS.length ? t('l7AllFound') : t('l7Found', { hit, n: WORDS.length - found.size }), found.size === WORDS.length ? 'ok' : 'info');
+      } else if(hit && found.has(hit)){
+        markBad(idxs);
+        fbSet(fb, t('l7Already', { hit }), 'info');
+      } else {
+        markBad(idxs);
+        fbSet(fb, t('l7NotWord'), 'error');
+      }
+      clearMarks();
+    }
+
+    grid.addEventListener('pointerdown', e => {
+      if(done) return;
+      const cell = e.target.closest ? e.target.closest('.ws-cell') : null;
+      if(!cell) return;
+      const i = +cell.dataset.i;
+      capturePointer(grid, e);
+      if(start == null){
+        start = i; end = i; dragging = true;
+        fbSet(fb, '');
+        preview();
+      } else if(start === i){
+        clearMarks();
+        fbSet(fb, '');
+      } else {
+        end = i;
+        validate();
+      }
+      if(e.pointerType === 'mouse') e.preventDefault();
+    });
+    grid.addEventListener('pointermove', e => {
+      if(!dragging || start == null || done) return;
+      const cell = cellFromPoint(e.clientX, e.clientY);
+      if(cell && grid.contains(cell)){
+        const i = +cell.dataset.i;
+        if(i !== end){ end = i; preview(); }
+      }
+    });
+    listen(window, 'pointerup', e => {
+      if(!dragging) return;
+      dragging = false;
+      if(start == null) return;
+      const cell = cellFromPoint(e.clientX, e.clientY);
+      if(cell && grid.contains(cell)){
+        const i = +cell.dataset.i;
+        if(i !== start){ end = i; validate(); }
+        // single click: keep the start square selected and wait for the second click
+      } else if(end != null && end !== start){
+        validate();
+      }
+    });
+    listen(window, 'pointercancel', () => {
+      if(dragging) clearMarks();
+    });
+    listen(window, 'resize', () => { if(start != null) drawLine(start, end); });
+
+    $('#reset').addEventListener('click', () => {
+      if(done) return;
+      clearMarks();
+      fbSet(fb, '');
+    });
+    $('#verify').addEventListener('click', () => {
+      if(done) return;
+      const ok = found.size === WORDS.length;
+      if(verifyAttempt(ok)){
+        done = true;
+        fbSet(fb, t('verified'), 'ok');
+        passLevel(card, $('#verify'));
+      } else {
+        failLevel(card, fb, t('l7FindFirst'));
+      }
+    });
+  }
+
+  /* ============================================================
+     LEVEL 8 — Hold the Button
+     ============================================================ */
+  function renderHold(){
+    const HOLD_MS = 1800;
+    const C = 2 * Math.PI * 52;
+    stage.innerHTML = `
+      <div class="card mid" id="card">
+        <div class="prompt">
+          <div class="prompt-small">${t('l8Small')}</div>
+          <div class="prompt-big">${t('l8Big')}</div>
+        </div>
+        <div class="hold-wrap">
+          <button class="hold-btn" id="holdBtn" type="button" aria-label="${t('l8Aria')}">
+            <svg class="hold-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="hold-track" cx="60" cy="60" r="52"/>
+              <circle class="hold-fill" id="holdFill" cx="60" cy="60" r="52" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${C.toFixed(1)}"/>
+            </svg>
+            <span class="hold-label" id="holdLabel">${t('l8Hold')}</span>
+          </button>
+        </div>
+        <div class="feedback" id="fb" role="status"></div>
+        <div class="card-foot only-hint"><span class="hint">${t('l8Hint')}</span></div>
+      </div>`;
+
+    const card = $('#card'), fb = $('#fb'), btn = $('#holdBtn'), fill = $('#holdFill'), label = $('#holdLabel');
+    const myRun = runId;
+    let holding = false, done = false, startAt = 0, rafId = 0;
+
+    function setProgress(p){
+      const clamped = Math.max(0, Math.min(1, p));
+      fill.style.strokeDashoffset = (C * (1 - clamped)).toFixed(1);
+    }
+    function stopLoop(){
+      if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+    }
+    function tick(now){
+      rafId = 0;
+      if(done || !holding || myRun !== runId) return;
+      const p = Math.min(1, (now - startAt) / HOLD_MS);
+      setProgress(p);
+      if(p >= 1){
+        holding = false;
+        done = true;
+        btn.classList.remove('holding');
+        btn.classList.add('done');
+        btn.disabled = true;
+        label.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px;display:block"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        state.checks++;
+        fbSet(fb, t('verified'), 'ok');
+        kickConfetti(14);
+        later(() => goLevel(state.level + 1), 720);
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+    function start(e){
+      if(done || holding) return;
+      if(e && e.pointerId != null){
+        try{ btn.setPointerCapture(e.pointerId); }catch(err){}
+      }
+      holding = true;
+      startAt = performance.now();
+      btn.classList.add('holding');
+      fbSet(fb, '');
+      setProgress(0);
+      rafId = requestAnimationFrame(tick);
+    }
+    function cancelHold(){
+      if(done || !holding) return;
+      holding = false;
+      stopLoop();
+      btn.classList.remove('holding');
+      setProgress(0);
+      fbSet(fb, t('l8Early'), 'error');
+      shake(card);
+    }
+
+    btn.addEventListener('pointerdown', e => { e.preventDefault(); start(e); });
+    btn.addEventListener('pointerup', () => { if(!done) cancelHold(); });
+    btn.addEventListener('pointercancel', cancelHold);
+    btn.addEventListener('lostpointercapture', () => { if(holding) cancelHold(); });
+    btn.addEventListener('keydown', e => {
+      if((e.key === ' ' || e.key === 'Enter') && !e.repeat){ e.preventDefault(); start(null); }
+    });
+    btn.addEventListener('keyup', e => { if(e.key === ' ' || e.key === 'Enter') cancelHold(); });
+    cleanups.push(() => { stopLoop(); });
+  }
+
+  /* ============================================================
+     LEVEL 9 — Find the Cat
+     ============================================================ */
+  function renderFindCat(){
+    const SIZE = 8;
+    const CAT = 43; // row 6, column 4 (1-based)
+    stage.innerHTML = `
+      <div class="card" id="card">
+        <div class="prompt">
+          <div class="prompt-small">${t('l9Small')}</div>
+          <div class="prompt-big">${t('l9Big')}</div>
+        </div>
+        <div class="cat-grid" id="grid" role="group" aria-label="${t('l9Aria')}">
+          ${Array.from({ length: SIZE * SIZE }, (_, i) => `
+            <button class="cat-tile" type="button" data-i="${i}" aria-label="${t('l9Cell', { r: Math.floor(i / SIZE) + 1, c: (i % SIZE) + 1 })}" aria-pressed="false">${i === CAT ? '🐱' : '🐶'}</button>`).join('')}
+        </div>
+        <div class="feedback" id="fb" role="status"></div>
+        <div class="card-foot">
+          <button class="reset-btn" id="reset" type="button" aria-label="${t('resetSelection')}" title="${t('reset')}">${ICON_RESET}</button>
+          <button class="btn" id="verify" type="button">${t('verify')}</button>
+        </div>
+      </div>`;
+
+    const card = $('#card'), fb = $('#fb'), tiles = $$('.cat-tile', card);
+    let selected = null, done = false;
+
+    tiles.forEach((tile, i) => {
+      tile.addEventListener('click', () => {
+        if(done) return;
+        if(selected === i){
+          selected = null;
+          tile.classList.remove('selected');
+          tile.setAttribute('aria-pressed', 'false');
+          fbSet(fb, '');
+          return;
+        }
+        if(selected != null){
+          tiles[selected].classList.remove('selected');
+          tiles[selected].setAttribute('aria-pressed', 'false');
+        }
+        selected = i;
+        tile.classList.add('selected');
+        tile.setAttribute('aria-pressed', 'true');
+        if(i === CAT) fbSet(fb, t('l9Found'), 'ok');
+        else fbSet(fb, '');
+      });
+    });
+    $('#reset').addEventListener('click', () => {
+      if(done) return;
+      selected = null;
+      tiles.forEach(t => { t.classList.remove('selected'); t.setAttribute('aria-pressed', 'false'); });
+      fbSet(fb, '');
+    });
+    $('#verify').addEventListener('click', () => {
+      if(done) return;
+      const ok = selected === CAT;
+      if(verifyAttempt(ok)){
+        done = true;
+        fbSet(fb, t('verified'), 'ok');
+        passLevel(card, $('#verify'));
+      } else {
+        failLevel(card, fb, selected == null ? t('l9Empty') : t('l9Wrong'));
+      }
+    });
+  }
+
+  /* ============================================================
+     LEVEL 10 — Clock
+     ============================================================ */
+  function renderClock(){
+    const HOUR = 10, MIN = 10;
+    const hourAngle = ((HOUR % 12) + MIN / 60) * 30 * Math.PI / 180;
+    const minAngle = MIN * 6 * Math.PI / 180;
+    const hand = (ang, len) => ({ x: (110 + Math.sin(ang) * len).toFixed(1), y: (110 - Math.cos(ang) * len).toFixed(1) });
+    const hh = hand(hourAngle, 48), mm = hand(minAngle, 73);
+    let ticks = '', nums = '';
+    for(let i = 0; i < 12; i++){
+      const a = i * 30 * Math.PI / 180;
+      const x1 = (110 + Math.sin(a) * 86).toFixed(1), y1 = (110 - Math.cos(a) * 86).toFixed(1);
+      const x2 = (110 + Math.sin(a) * 95).toFixed(1), y2 = (110 - Math.cos(a) * 95).toFixed(1);
+      ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9aa0a6" stroke-width="${i % 3 === 0 ? 4 : 2.4}" stroke-linecap="round"/>`;
+      const n = i === 0 ? 12 : i;
+      const nx = (110 + Math.sin(a) * 70).toFixed(1), ny = (110 - Math.cos(a) * 70 + 1).toFixed(1);
+      nums += `<text x="${nx}" y="${ny}" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="#3d3d3d">${n}</text>`;
+    }
+    const OPTIONS = [
+      { label: '10:02', ok: false },
+      { label: '2:50', ok: false },
+      { label: '10:10', ok: true },
+      { label: '1:50', ok: false }
+    ];
+
+    stage.innerHTML = `
+      <div class="card mid" id="card">
+        <div class="prompt">
+          <div class="prompt-small">${t('l10Small')}</div>
+          <div class="prompt-big">${t('l10Big')}</div>
+        </div>
+        <div class="clock-wrap">
+          <svg class="clock-svg" viewBox="0 0 220 220" role="img" aria-label="${t('l10Aria')}">
+            <circle cx="110" cy="110" r="103" fill="#fff" stroke="#dcdcdc" stroke-width="3"/>
+            <circle cx="110" cy="110" r="97" fill="none" stroke="#f0f0f0" stroke-width="1.5"/>
+            ${ticks}${nums}
+            <line x1="110" y1="110" x2="${hh.x}" y2="${hh.y}" stroke="#1f1f1f" stroke-width="7.5" stroke-linecap="round"/>
+            <line x1="110" y1="110" x2="${mm.x}" y2="${mm.y}" stroke="#1f1f1f" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="110" cy="110" r="6" fill="#4a8df8"/>
+            <circle cx="110" cy="110" r="2.2" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="clock-options" id="clockOptions" role="group" aria-label="${t('l10OptionsAria')}">
+          ${OPTIONS.map((o, i) => `<button class="clock-opt" type="button" data-i="${i}" aria-pressed="false">${o.label}</button>`).join('')}
+        </div>
+        <div class="feedback" id="fb" role="status"></div>
+        <div class="card-foot">
+          <button class="reset-btn" id="reset" type="button" aria-label="${t('resetSelection')}" title="${t('reset')}">${ICON_RESET}</button>
+          <button class="btn" id="verify" type="button">${t('verify')}</button>
+        </div>
+      </div>`;
+
+    const card = $('#card'), fb = $('#fb'), opts = $$('.clock-opt', card);
+    let selected = null, done = false;
+
+    opts.forEach((b, i) => {
+      b.addEventListener('click', () => {
+        if(done) return;
+        if(selected === i){
+          selected = null;
+          b.classList.remove('selected');
+          b.setAttribute('aria-pressed', 'false');
+        } else {
+          if(selected != null){
+            opts[selected].classList.remove('selected');
+            opts[selected].setAttribute('aria-pressed', 'false');
+          }
+          selected = i;
+          b.classList.add('selected');
+          b.setAttribute('aria-pressed', 'true');
+        }
+        fbSet(fb, '');
+      });
+    });
+    $('#reset').addEventListener('click', () => {
+      if(done) return;
+      selected = null;
+      opts.forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-pressed', 'false'); });
+      fbSet(fb, '');
+    });
+    $('#verify').addEventListener('click', () => {
+      if(done) return;
+      const ok = selected != null && OPTIONS[selected].ok;
+      if(verifyAttempt(ok)){
+        done = true;
+        fbSet(fb, t('verified'), 'ok');
+        passLevel(card, $('#verify'));
+      } else {
+        failLevel(card, fb, selected == null ? t('l10Empty') : t('l10Wrong'));
+      }
+    });
+  }
+
+  /* ============================================================
+     LEVEL 11 — Slide to Verify
+     ============================================================ */
+  function renderSlide(){
+    stage.innerHTML = `
+      <div class="card mid" id="card">
+        <div class="prompt">
+          <div class="prompt-small">${t('l11Small')}</div>
+          <div class="prompt-big">${t('l11Big')}</div>
+        </div>
+        <div class="slide-wrap">
+          <div class="slide-track" id="slideTrack">
+            <div class="slide-fill" id="slideFill"></div>
+            <span class="slide-text" id="slideText">${t('l11Slide')}</span>
+            <button class="slide-knob" id="slideKnob" type="button" aria-label="${t('l11Aria')}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6l6 6-6 6M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="feedback" id="fb" role="status"></div>
+        <div class="card-foot only-hint"><span class="hint">${t('l11Hint')}</span></div>
+      </div>`;
+
+    const card = $('#card'), fb = $('#fb'), track = $('#slideTrack'), knob = $('#slideKnob'), fill = $('#slideFill'), text = $('#slideText');
+    let dragging = false, startX = 0, startPos = 0, pos = 0, done = false;
+
+    function maxPos(){ return Math.max(0, track.clientWidth - knob.offsetWidth); }
+    function paint(){
+      knob.style.left = pos + 'px';
+      fill.style.width = (pos + knob.offsetWidth) + 'px';
+      const m = maxPos();
+      text.style.opacity = m ? String(Math.max(0, 1 - (pos / m) * 1.2)) : '1';
+    }
+    function complete(){
+      if(done) return;
+      done = true;
+      dragging = false;
+      pos = maxPos();
+      knob.classList.remove('dragging');
+      knob.classList.add('done');
+      knob.disabled = true;
+      paint();
+      state.checks++;
+      fbSet(fb, t('verified'), 'ok');
+      kickConfetti(14);
+      later(() => goLevel(state.level + 1), 720);
+    }
+    function onDown(e){
+      if(done) return;
+      dragging = true;
+      startX = e.clientX;
+      startPos = pos;
+      knob.classList.add('dragging');
+      fbSet(fb, '');
+      try{ knob.setPointerCapture(e.pointerId); }catch(err){}
+      e.preventDefault();
+    }
+    function onMove(e){
+      if(!dragging || done) return;
+      pos = Math.max(0, Math.min(maxPos(), startPos + (e.clientX - startX)));
+      paint();
+    }
+    function onUp(){
+      if(!dragging || done) return;
+      dragging = false;
+      knob.classList.remove('dragging');
+      if(pos >= maxPos() * 0.92){
+        complete();
+      } else {
+        pos = 0;
+        paint();
+        fbSet(fb, t('l11Early'), 'error');
+        shake(card);
+      }
+    }
+    knob.addEventListener('pointerdown', onDown);
+    listen(window, 'pointermove', onMove);
+    listen(window, 'pointerup', onUp);
+    listen(window, 'pointercancel', () => {
+      if(!dragging || done) return;
+      dragging = false; knob.classList.remove('dragging'); pos = 0; paint();
+    });
+    listen(window, 'resize', () => { if(done) return; pos = Math.min(pos, maxPos()); paint(); });
+    knob.addEventListener('keydown', e => {
+      if(done) return;
+      if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter'){
+        e.preventDefault();
+        pos = Math.min(maxPos(), pos + Math.max(24, maxPos() / 5));
+        paint();
+        if(pos >= maxPos() * 0.98) complete();
+      }
+    });
+  }
+
+  /* ============================================================
+     LEVEL 12 — Arrow Code
+     ============================================================ */
+  function renderArrowCode(){
+    const SEQ = ['up', 'right', 'up', 'left', 'down'];
+    const ARROWS = { up: '↑', down: '↓', left: '←', right: '→' };
+    stage.innerHTML = `
+      <div class="card mid" id="card">
+        <div class="prompt">
+          <div class="prompt-small">${t('l12Small')}</div>
+          <div class="prompt-big">${t('l12Big')}</div>
+          <div class="arrow-seq">
+            ${SEQ.map(d => `<span class="arrow-chip" aria-hidden="true">${ARROWS[d]}</span>`).join('')}
+          </div>
+        </div>
+        <div class="arrow-slots" aria-hidden="true">
+          ${SEQ.map(() => `<span class="arrow-slot"></span>`).join('')}
+        </div>
+        <div class="arrow-pad" role="group" aria-label="${t('l12Aria')}">
+          <span></span>
+          <button class="arrow-btn" type="button" data-dir="up" aria-label="${t('dirUp')}">↑</button>
+          <span></span>
+          <button class="arrow-btn" type="button" data-dir="left" aria-label="${t('dirLeft')}">←</button>
+          <button class="arrow-btn" type="button" data-dir="down" aria-label="${t('dirDown')}">↓</button>
+          <button class="arrow-btn" type="button" data-dir="right" aria-label="${t('dirRight')}">→</button>
+        </div>
+        <div class="feedback" id="fb" role="status"></div>
+        <div class="card-foot only-reset">
+          <button class="reset-btn" id="reset" type="button" aria-label="${t('reset')}" title="${t('reset')}">${ICON_RESET}</button>
+          <span class="hint">${t('l12Hint')}</span>
+        </div>
+      </div>`;
+
+    const card = $('#card'), fb = $('#fb'), slots = $$('.arrow-slot', card), btns = $$('.arrow-btn', card);
+    let entered = [], done = false, locked = false, resetTimer = 0;
+
+    function clearInput(){
+      entered = [];
+      locked = false;
+      slots.forEach(s => { s.textContent = ''; s.classList.remove('filled', 'bad'); });
+    }
+    cleanups.push(() => { if(resetTimer) clearTimeout(resetTimer); });
+    btns.forEach(b => {
+      b.addEventListener('click', () => {
+        if(done || locked || entered.length >= SEQ.length) return;
+        const dir = b.dataset.dir;
+        entered.push(dir);
+        const slot = slots[entered.length - 1];
+        slot.textContent = ARROWS[dir];
+        slot.classList.add('filled');
+        if(entered.length === SEQ.length){
+          const ok = entered.every((d, i) => d === SEQ[i]);
+          if(verifyAttempt(ok)){
+            done = true;
+            btns.forEach(x => { x.disabled = true; });
+            fbSet(fb, t('verified'), 'ok');
+            passLevel(card, null);
+          } else {
+            locked = true;
+            slots.forEach(s => s.classList.add('bad'));
+            failLevel(card, fb, t('l12Wrong'));
+            resetTimer = setTimeout(() => {
+              resetTimer = 0;
+              if(done) return;
+              clearInput();
+              fbSet(fb, '');
+            }, 560);
+          }
+        } else {
+          fbSet(fb, '');
+        }
+      });
+    });
+    $('#reset').addEventListener('click', () => {
+      if(done) return;
+      if(resetTimer){ clearTimeout(resetTimer); resetTimer = 0; }
+      clearInput();
+      fbSet(fb, '');
+    });
+  }
+
+  /* ============================================================
+     LEVEL 13 — Color Trick (Stroop)
+     ============================================================ */
+  function renderColorTrick(){
+    const OPTIONS = [
+      { key: 'red', label: t('colorRed'), color: '#e04b43' },
+      { key: 'yellow', label: t('colorYellow'), color: '#f2b705' },
+      { key: 'blue', label: t('colorBlue'), color: '#2f6fe4' },
+      { key: 'green', label: t('colorGreen'), color: '#22a35a' }
+    ];
+    const INK = 'blue';
+    const WORD_MEANING = 'yellow';
+    stage.innerHTML = `
+      <div class="card mid" id="card">
+        <div class="prompt">
+          <div class="prompt-small">${t('l13Small')}</div>
+          <div class="prompt-big">${t('l13Big')}</div>
+        </div>
+        <div class="color-stage" role="img" aria-label="${t('l13Aria')}">
+          <div class="color-word" aria-hidden="true">${t('l13Word')}</div>
+        </div>
+        <div class="color-options" role="group" aria-label="${t('l13Aria')}">
+          ${OPTIONS.map(o => `<button class="color-opt" type="button" data-key="${o.key}" aria-pressed="false"><span class="color-dot" style="background:${o.color}" aria-hidden="true"></span>${o.label}</button>`).join('')}
+        </div>
+        <div class="feedback" id="fb" role="status"></div>
+        <div class="card-foot">
+          <button class="reset-btn" id="reset" type="button" aria-label="${t('resetSelection')}" title="${t('reset')}">${ICON_RESET}</button>
+          <button class="btn" id="verify" type="button">${t('verify')}</button>
+        </div>
+      </div>`;
+
+    const card = $('#card'), fb = $('#fb'), opts = $$('.color-opt', card);
+    let selected = null, done = false;
+
+    opts.forEach(b => {
+      b.addEventListener('click', () => {
+        if(done) return;
+        const k = b.dataset.key;
+        if(selected === k){
+          selected = null;
+          b.classList.remove('selected');
+          b.setAttribute('aria-pressed', 'false');
+        } else {
+          opts.forEach(x => { if(x !== b){ x.classList.remove('selected'); x.setAttribute('aria-pressed', 'false'); } });
+          selected = k;
+          b.classList.add('selected');
+          b.setAttribute('aria-pressed', 'true');
+        }
+        fbSet(fb, '');
+      });
+    });
+    $('#reset').addEventListener('click', () => {
+      if(done) return;
+      selected = null;
+      opts.forEach(x => { x.classList.remove('selected'); x.setAttribute('aria-pressed', 'false'); });
+      fbSet(fb, '');
+    });
+    $('#verify').addEventListener('click', () => {
+      if(done) return;
+      const ok = selected === INK;
+      if(verifyAttempt(ok)){
+        done = true;
+        fbSet(fb, t('verified'), 'ok');
+        passLevel(card, $('#verify'));
+      } else if(selected == null){
+        failLevel(card, fb, t('l13Empty'));
+      } else if(selected === WORD_MEANING){
+        failLevel(card, fb, t('l13Read'));
+      } else {
+        failLevel(card, fb, t('l13Wrong'));
+      }
+    });
+  }
+
+  /* ============================================================
+     LEVEL 14 — Scrambled Word
+     ============================================================ */
+  function renderScramble(){
+    const ANSWER = 'ROBOT';
+    const LETTERS = ['T', 'R', 'O', 'O', 'B'];
+    stage.innerHTML = `
+      <div class="card mid" id="card">
+        <div class="prompt">
+          <div class="prompt-small">${t('l14Small')}</div>
+          <div class="prompt-big">${t('l14Big')}</div>
+        </div>
+        <div class="scramble-tiles" role="img" aria-label="${t('l14Aria')}">
+          ${LETTERS.map(ch => `<span class="scramble-tile" aria-hidden="true">${ch}</span>`).join('')}
+        </div>
+        <div class="answer-row">
+          <input class="text-input" id="answer" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="${t('l14Placeholder')}" aria-label="${t('l14InputAria')}">
+          <button class="btn tall" id="submit" type="button">${t('submit')}</button>
+        </div>
+        <div class="feedback" id="fb" role="status"></div>
+        <div class="card-foot only-reset">
+          <button class="reset-btn" id="reset" type="button" aria-label="${t('reset')}" title="${t('reset')}">${ICON_RESET}</button>
+          <span class="hint">${t('l14Hint')}</span>
+        </div>
+      </div>`;
+
+    const card = $('#card'), fb = $('#fb'), input = $('#answer');
+    let done = false;
+
+    function submit(){
+      if(done) return;
+      const val = input.value.trim().toUpperCase();
+      if(!val){ fbSet(fb, t('l14Empty'), 'error'); return; }
+      const ok = val === ANSWER;
+      if(verifyAttempt(ok)){
+        done = true;
+        fbSet(fb, t('verified'), 'ok');
+        input.disabled = true;
+        passLevel(card, $('#submit'));
+      } else {
+        failLevel(card, fb, t('l14Wrong'));
+      }
+    }
+    $('#submit').addEventListener('click', submit);
+    input.addEventListener('keydown', e => { if(e.key === 'Enter') submit(); });
+    input.addEventListener('input', () => { if(!done) fbSet(fb, ''); });
+    $('#reset').addEventListener('click', () => {
+      if(done) return;
+      input.value = '';
+      fbSet(fb, '');
+      input.focus();
+    });
+  }
+
+  /* ============================================================
+     LEVEL 15 — Certificate of Humanity
+     ============================================================ */
+  function formatDuration(sec){
+    sec = Math.max(0, Math.round(sec));
+    return Math.floor(sec / 60) + ':' + pad2(sec % 60);
+  }
+  function accuracyPct(){
+    if(!state.checks) return 100;
+    return Math.max(0, Math.min(100, Math.round(100 * (state.checks - state.fails) / state.checks)));
+  }
+  function kickConfetti(count){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let layer = $('.confetti');
+    if(!layer){
+      layer = document.createElement('div');
+      layer.className = 'confetti';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+      cleanups.push(() => { if(layer && layer.parentNode) layer.parentNode.removeChild(layer); });
+    }
+    const colors = ['#4a8df8', '#8fb8ff', '#1f1f1f', '#22a35a', '#f3c84b', '#df4f45'];
+    for(let i = 0; i < count; i++){
+      const p = document.createElement('i');
+      const size = rand(5, 9);
+      const wide = Math.random() > 0.55;
+      p.style.left = rand(4, 96) + 'vw';
+      p.style.width = (wide ? size * 1.7 : size) + 'px';
+      p.style.height = (wide ? size * 0.75 : size) + 'px';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.setProperty('--dx', rand(-110, 110) + 'px');
+      p.style.setProperty('--rot', rand(280, 900) + 'deg');
+      p.style.setProperty('--dur', rand(2.1, 3.1) + 's');
+      p.style.setProperty('--delay', rand(0, 0.45) + 's');
+      layer.appendChild(p);
+    }
+    later(() => { if(layer && layer.parentNode) layer.parentNode.removeChild(layer); }, 3800);
+  }
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      try{
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error('copy failed'));
+      }catch(e){ reject(e); }
+    });
+  }
+  function renderCertificate(){
+    const duration = formatDuration((Date.now() - state.startedAt) / 1000);
+    const accuracy = accuracyPct();
+    const today = lang === 'zh'
+      ? new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })
+      : new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+    stage.innerHTML = `
+      <div class="cert-shell">
+        <div class="cert" id="cert">
+          <div class="cert-inner">
+            ${ICON_BOT}
+            <div class="cert-kicker">${t('certKicker')}</div>
+            <h2>${t('certTitle')}</h2>
+            <p class="cert-sub">${t('certSub')}</p>
+            <input class="cert-name" id="certName" type="text" value="" maxlength="26" spellcheck="false" autocomplete="off" aria-label="${t('certNameAria')}">
+            <p class="cert-line">${t('certLine')}</p>
+            <div class="cert-rule" aria-hidden="true"></div>
+            <div class="cert-seal" aria-hidden="true">
+              <span>${t('certSealTop')}</span>
+              <svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" fill="none" stroke="#4a8df8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>${t('certSealBottom')}</span>
+            </div>
+            <div class="cert-stats">
+              <div class="cert-stat"><b>${MAX_LEVEL} / ${MAX_LEVEL}</b><span>${t('certLevels')}</span></div>
+              <div class="cert-stat"><b>${accuracy}%</b><span>${t('certAccuracy')}</span></div>
+              <div class="cert-stat"><b>${duration}</b><span>${t('certTime')}</span></div>
+            </div>
+            <div class="cert-sign">
+              <div class="sig">
+                <span class="scribble">${today}</span>
+                <small>${t('certDateLabel')}</small>
+              </div>
+              <div class="sig right">
+                <span class="scribble">${t('certCommittee')}</span>
+                <small>${t('certDept')}</small>
+              </div>
+            </div>
+            <p class="cert-note">${t('certNote')}</p>
+          </div>
+        </div>
+        <div class="cert-actions">
+          <button class="btn" id="again" type="button">${t('playAgain')}</button>
+          <button class="btn ghost" id="copy" type="button">${t('copyResult')}</button>
+        </div>
+      </div>`;
+
+    const nameInput = $('#certName');
+    nameInput.value = state.certName || t('certDefaultName');
+    nameInput.addEventListener('input', () => { state.certName = nameInput.value; });
+    nameInput.addEventListener('blur', () => {
+      if(!nameInput.value.trim()){
+        nameInput.value = t('certDefaultName');
+        state.certName = '';
+      }
+    });
+    nameInput.addEventListener('focus', () => nameInput.select());
+    nameInput.addEventListener('keydown', e => { if(e.key === 'Enter') nameInput.blur(); });
+
+    $('#again').addEventListener('click', () => {
+      cleanup();
+      state = { level: 1, checks: 0, fails: 0, startedAt: Date.now(), certName: '' };
+      goLevel(1);
+    });
+    const copyBtn = $('#copy');
+    copyBtn.addEventListener('click', () => {
+      const text = t('copyShare', {
+        time: formatDuration((Date.now() - state.startedAt) / 1000),
+        accuracy: accuracy,
+        levels: MAX_LEVEL + '/' + MAX_LEVEL
+      });
+      copyText(text).then(() => {
+        copyBtn.textContent = t('copied');
+        later(() => { copyBtn.textContent = t('copyResult'); }, 1600);
+      }).catch(() => {
+        copyBtn.textContent = t('copyManual');
+        later(() => { copyBtn.textContent = t('copyResult'); }, 1600);
+      });
+    });
+
+    if(!suppressCertConfetti){ later(() => kickConfetti(80), 180); }
+    suppressCertConfetti = false;
+  }
+
+  /* ============================================================
+     Level registry & navigation
+     ============================================================ */
+  const LEVELS = [
+    null,
+    { name: 'Checkbox',      render: renderCheckbox },
+    { name: 'Stop Signs',    render: renderStopSigns },
+    { name: 'Wiggles',       render: renderWiggles },
+    { name: 'Vegetables',    render: renderVegetables },
+    { name: 'Rotation',      render: renderRotation },
+    { name: 'XOXO',          render: renderTicTacToe },
+    { name: 'Word Search',   render: renderWordSearch },
+    { name: 'Hold',          render: renderHold },
+    { name: 'Find the Cat',  render: renderFindCat },
+    { name: 'Clock',         render: renderClock },
+    { name: 'Slide',         render: renderSlide },
+    { name: 'Arrow Code',    render: renderArrowCode },
+    { name: 'Color Trick',   render: renderColorTrick },
+    { name: 'Scrambled Word', render: renderScramble },
+    { name: 'Certified Human', render: renderCertificate }
+  ];
+  const MAX_LEVEL = 14;
+  const CERT_LEVEL = 15;
+
+  function goLevel(n){
+    cleanup();
+    n = Math.max(1, Math.min(CERT_LEVEL, n));
+    state.level = n;
+    subtitle.textContent = levelTitle(n);
+    stage.classList.remove('enter');
+    stage.innerHTML = '';
+    void stage.offsetWidth;
+    try{ window.scrollTo({ top: 0, behavior: 'auto' }); }catch(e){ window.scrollTo(0, 0); }
+    LEVELS[n].render();
+    stage.classList.add('enter');
+  }
+
+  // Optional deep link for testing/sharing a specific level: ?level=4 or #level=4
+  const params = new URLSearchParams(location.search);
+  const hashLevel = (location.hash.match(/level=(\d+)/) || [])[1];
+  let startLevel = parseInt(params.get('level') || hashLevel || '1', 10);
+  if(!Number.isFinite(startLevel) || startLevel < 1 || startLevel > CERT_LEVEL) startLevel = 1;
+  syncChrome();
+  goLevel(startLevel);
+
+  $('#langBtn').addEventListener('click', () => {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    try{ localStorage.setItem('nar-lang', lang); }catch(e){}
+    syncChrome();
+    // Re-render the current level in the new language; don't replay certificate confetti.
+    suppressCertConfetti = true;
+    goLevel(state.level);
+  });
+  // Small hook for automated checks / deep linking from the console.
+  window.__goLevel = goLevel;
+})();
+</script>
+</body>
+</html>
